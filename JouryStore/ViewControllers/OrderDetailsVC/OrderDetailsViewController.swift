@@ -10,21 +10,32 @@ import UIKit
 
 class OrderDetailsViewController: UIViewController {
 
+    @IBOutlet weak var orderDetailsTableView: GeneralTableView!
+    @IBOutlet weak var lblOrderNo: UILabel!
+    @IBOutlet weak var lblOrderStatus: UILabel!
+    @IBOutlet weak var lblDate: UILabel!
+    @IBOutlet weak var lblTotal: UILabel!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setupView()
+        setupData()
+        fetchData()
+        localized()
     }
-    
 
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+}
+extension OrderDetailsViewController{
+    func setupView(){
+        orderDetailsTableView.registerNib(NibName: "CartTableViewCell")
     }
-    */
-
+    func setupData(){
+        
+    }
+    func fetchData(){
+        
+    }
+    func localized(){
+        
+    }
 }

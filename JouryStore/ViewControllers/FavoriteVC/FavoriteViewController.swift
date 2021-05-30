@@ -9,22 +9,36 @@
 import UIKit
 
 class FavoriteViewController: UIViewController {
-
+    
+    @IBOutlet weak var tableView: GeneralTableView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setupView()
+        setupData()
+        localized()
+        fetchData()
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.tabBarController?.navigationItem.title = "FavoriteViewController.title".localize_
+        (self.tabBarController as? MainTabBarController)?.mainBarStyle()
+//        (self.navigationController as? MainNavigationController)?.whiteBarStyle()
     }
-    */
-
+    
+}
+extension FavoriteViewController{
+    func setupView(){
+        tableView.registerNib(NibName: "FavoriteTableViewCell")
+    }
+    func setupData(){
+        
+    }
+    func localized(){
+        
+    }
+    func fetchData(){
+        
+    }
 }

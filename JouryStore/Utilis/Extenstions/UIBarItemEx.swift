@@ -7,3 +7,16 @@
 //
 
 import Foundation
+import UIKit
+
+extension UIBarItem {
+    @IBInspectable
+    var localized: String? {
+        get {
+            return self.title
+        }
+        set {
+            self.title = newValue?.localize_
+        }
+    }
+}

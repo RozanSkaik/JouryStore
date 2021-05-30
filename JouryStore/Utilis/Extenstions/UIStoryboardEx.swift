@@ -7,3 +7,18 @@
 //
 
 import Foundation
+import UIKit
+
+enum StoryboardsInstance: String {
+    case main = "Main"
+    
+    var value: UIStoryboard {
+        return UIStoryboard.init(name: self.rawValue, bundle: nil)
+    }
+}
+
+extension UIStoryboard {
+    func instantiateVC<T: UIViewController>() -> T {
+        return self.instantiateViewController(withIdentifier: T.className_) as! T
+    }
+}

@@ -10,21 +10,38 @@ import UIKit
 
 class TopOfferViewController: UIViewController {
 
+    @IBOutlet weak var offerCollectionView: GeneralCollectionView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setupView()
+        setupData()
+        localized()
+        fetchData()
     }
-    
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        (self.navigationController as? MainNavigationController)?.whiteBarStyle()
     }
-    */
-
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let collectionViewCellWidth = (offerCollectionView.width / 3) + 30
+        let collectionViewCellHeight =  collectionViewCellWidth + 50
+        offerCollectionView.cellSize(CGSize(width: collectionViewCellWidth, height: collectionViewCellHeight))
+        offerCollectionView.collectionViewLayout.invalidateLayout()
+    }
+}
+extension TopOfferViewController{
+    func setupView(){
+        offerCollectionView.registerNib(NibName: "OfferCollectionViewCell")
+    }
+    func setupData(){
+        
+    }
+    func localized(){
+        
+    }
+    func fetchData(){
+        
+    }
 }

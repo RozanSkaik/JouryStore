@@ -9,16 +9,58 @@
 import UIKit
 
 class AccountTableViewCell: GeneralTableViewCell {
-
+    
+    @IBOutlet weak var accountIcon: UIImageView!
+    @IBOutlet weak var accountLbl: UILabel!
+    @IBOutlet weak var arrowBtn: UIButton!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
-        // Initialization code
+        
     }
-
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
+    
+    override func configerCell() {
+        if let obj = self.object?.object as? Constants.AccountMenu {
+            self.accountIcon.image = obj.image
+            self.accountLbl.text = obj.name
+        }else if let obj = self.object?.object as? Constants.PersonalInformation{
+            self.accountIcon.image = obj.image
+            self.accountLbl.text = obj.name
+            self.arrowBtn.isHidden = true
+        }else if let obj = self.object?.object as? Constants.Help{
+            self.accountIcon.image = obj.image
+            self.accountLbl.text = obj.name
+            self.arrowBtn.isHidden = true
+        }
+    }
+    override func didselect(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath, forObject object: GeneralTableViewData) {
+        if let obj = self.object.object as? Constants.AccountMenu{
+            switch obj{
+                
+            case .personalInformation:
+//                let vc = InitiateInstanceWithPush(vcClass: ProfileViewController())
+//                vc?.route = .personalProfile
+                break
+            case .myorder:
+                InitiateInstanceWithPush(vcClass: OrderViewController())
+                break
+            case .favourite:
+                InitiateInstanceWithPush(vcClass: FavoriteViewController())
+                break
+            case .mycart:
+                InitiateInstanceWithPush(vcClass: CartViewController())
+                break
+            case .language:
+                InitiateInstanceWithPush(vcClass: ChooseLangaugeViewController())
+                break
+            case .help:
+                break
+            case .contactUs:
+                break
+            case .logout:
+                break
+            }
+        }
     }
     
 }

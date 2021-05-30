@@ -7,3 +7,10 @@
 //
 
 import Foundation
+import UIKit
+
+extension UICollectionViewFlowLayout {
+    open override var flipsHorizontallyInOppositeLayoutDirection: Bool {
+        return UserProfile.sharedInstance.isRTL()
+    }
+}

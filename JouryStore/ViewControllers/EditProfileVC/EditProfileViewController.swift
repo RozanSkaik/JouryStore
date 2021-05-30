@@ -10,21 +10,45 @@ import UIKit
 
 class EditProfileViewController: UIViewController {
 
+    @IBOutlet weak var imgProfile: roundedImage!
+    @IBOutlet weak var txtName: UITextField!
+    @IBOutlet weak var txtEmail: UITextField!
+    @IBOutlet weak var txtMobile: UITextField!
+    @IBOutlet weak var txtAddress: UITextField!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupView()
+        setupData()
+        localized()
+        fetchData()
+    }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        (self.navigationController as? MainNavigationController)?.purpleBarStyle()
 
-        // Do any additional setup after loading the view.
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @IBAction func btnChangePassword(_ sender: Any) {
+        InitiateInstanceWithPush(vcClass: ChangePasswordViewController())
     }
-    */
-
+    @IBAction func btnEditProfileImg(_ sender: Any) {
+    }
+    
+    @IBAction func btnSave(_ sender: Any) {
+    }
+}
+extension EditProfileViewController{
+    func setupView(){
+        
+    }
+    func setupData(){
+        
+    }
+    func localized(){
+        
+    }
+    func fetchData(){
+        
+    }
 }

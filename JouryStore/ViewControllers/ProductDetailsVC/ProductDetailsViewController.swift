@@ -7,24 +7,64 @@
 //
 
 import UIKit
+import FSPagerView
 
 class ProductDetailsViewController: UIViewController {
 
+    @IBOutlet weak var pagerView: FSPagerView!
+    @IBOutlet weak var pageControl: FSPageControl!
+    @IBOutlet weak var lblProductName: UILabel!
+    @IBOutlet weak var lblPrice: UILabel!
+    @IBOutlet weak var collectionView: GeneralCollectionView!
+    @IBOutlet weak var lblProductDescription: UILabel!
+    
+    var imagesName: [String] = ["img_test_product","img_test_product","img_test_product"]
+
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setupView()
+        setupData()
+        localized()
+        fetchData()
+    }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        (self.navigationController as? MainNavigationController)?.whiteBarStyle()
+    }
+    @IBAction func btnAddToCart(_ sender: Any) {
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+}
+extension ProductDetailsViewController{
+    func setupView(){
+        pagerView.setupPager(pageControl: self.pageControl, imagesName: self.imagesName)
+        pagerView.delegate = self
+        pagerView.dataSource = self
+        collectionView.registerNib(NibName: "ProductCollectionViewCell")
     }
-    */
-
+    func setupData(){
+        
+    }
+    func localized(){
+        
+    }
+    func fetchData(){
+        
+    }
+}
+extension ProductDetailsViewController: FSPagerViewDelegate , FSPagerViewDataSource{
+    func numberOfItems(in pagerView: FSPagerView) -> Int {
+        return self.imagesName.count
+    }
+    
+    func pagerView(_ pagerView: FSPagerView, cellForItemAt index: Int) -> FSPagerViewCell {
+        let cell = pagerView.dequeueReusableCell(withReuseIdentifier: "cell", at: index)
+        cell.imageView?.image = self.imagesName[index].image_
+        cell.imageView?.contentMode = .scaleAspectFill
+        cell.imageView?.clipsToBounds = true
+        return cell
+    }
+    func pagerViewDidEndScrollAnimation(_ pagerView: FSPagerView) {
+        self.pageControl.currentPage = pagerView.currentIndex
+    }
 }

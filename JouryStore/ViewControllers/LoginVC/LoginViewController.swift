@@ -10,21 +10,51 @@ import UIKit
 
 class LoginViewController: UIViewController {
 
+    @IBOutlet weak var txtEmail: UITextField!
+    @IBOutlet weak var txtPassword: UITextField!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setupView()
+        setupData()
+        localized()
+        fetchData()
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @IBAction func btnLogin(_ sender: Any) {
+        UserProfile.sharedInstance.accessToken = "edededde"
+        AppDelegate.sharedInstance.route()
     }
-    */
-
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.navigationController?.setNavigationBarHidden(true, animated: true)
+    }
+    @IBAction func btnSignUp(_ sender: Any) {
+        InitiateInstanceWithPush(vcClass: SignUpViewController())
+    }
+    @IBAction func btnForgetPassword(_ sender: Any) {
+        InitiateInstanceWithPush(vcClass: ForgetPasswordViewController())
+    }
+}
+extension LoginViewController{
+    func setupView(){
+    }
+    func setupData(){
+        
+    }
+    func localized(){
+        
+    }
+    func fetchData(){
+//        let request = LoginRequset(.login)
+//        request.email = txtEmail.text
+//        request.password = txtPassword.text
+//
+//        RequestBuilder.requestWithSuccessfullRespnose(request: request, showLoader: true, showErrorMessage: true) { (obj) in
+//            let vc = self.storyboard?.instantiateViewController(withIdentifier: "CustomTabBarController") as! CustomTabBarController
+//            AppDelegate.shared.rootNavigationViewController.setViewControllers([vc], animated: true)
+//            UserProfile.shared.accessToken = obj.user?.accessToken ?? ""
+//            UserProfile.shared.profile = obj.user
+//        }
+    }
 }

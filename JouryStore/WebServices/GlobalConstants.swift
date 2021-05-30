@@ -11,9 +11,13 @@ public let KDefaultImageName = "DefaultImage"
 
 struct GlobalConstants {
     static let DataBaseName: String = "AppCoreData"
-    static let APIUrl: String = "http://api.netstream.ps"
+    static let APIUrl: String = "https://jourystore.herokuapp.com/api/jourystore"
     
-    static let API_Base_Controller: String = ""
+    static let API_Base_Controller: String = APIUrl
+    
+    //Home Controller
+    static let API_Home_Controller: String = API_Base_Controller + "/home"
+
     
     static let API_Param_PageNumber = "PageNumber"
     static let API_Param_pagesize = "PageSize"

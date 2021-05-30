@@ -9,22 +9,67 @@
 import UIKit
 
 class ProfileViewController: UIViewController {
-
+    enum PageType{
+        case profile
+        case editProfile
+    }
+    public var route:PageType = .profile
+    
+    @IBOutlet weak var lblName: UILabel!
+    @IBOutlet weak var lblEmail: UILabel!
+    @IBOutlet weak var lblMobile: UILabel!
+    @IBOutlet weak var lblAddress: UILabel!
+    
+    @IBOutlet weak var accountTableView: GeneralTableView!
+    @IBOutlet weak var lblTitle: UILabel!
+    @IBOutlet weak var cornerView: customMaskUIView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupView()
+        localized()
+        setupData()
+        fetchData()
+        
+    }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.tabBarController?.navigationItem.title = "ProfileViewController.title".localize_
+        (self.tabBarController as? MainTabBarController)?.profileBarStyle()
+        
+    }
+}
 
-        // Do any additional setup after loading the view.
+extension ProfileViewController{
+    func setupView() {
+        cornerView.roundCorners(roundshapeType: .lowerCorner, radius: 25)
+        accountTableView.registerNib(NibName: "AccountTableViewCell")
+    }
+    func localized() {
+        switch self.route{
+            
+        case .profile:
+            lblTitle.text = "ProfileViewController.lblAccountSettings.text".localize_
+        case .editProfile:
+            lblTitle.text = "ProfileViewController.lblEditPersonalInfo.text".localize_
+        }
+    }
+    func setupData() {
+        switch self.route{
+            
+        case .profile:
+            self.accountTableView.objects = Constants.AccountMenu.all.map({ (item) -> GeneralTableViewData in
+                return GeneralTableViewData.init(reuseIdentifier:"AccountTableViewCell", object:item, rowHeight: nil);
+            })
+            self.accountTableView.reloadData();
+            break
+        case .editProfile:
+            break
+        }
+        
+    }
+    func fetchData() {
+        
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
-
 }

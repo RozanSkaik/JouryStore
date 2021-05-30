@@ -19,11 +19,11 @@ class ProductCollectionViewCell: GeneralCollectionViewCell {
         
         // Initialization code
     }
-    override func configerCell() {
-        if let parent: HomeViewController = self.parentVC as? HomeViewController{
-            lblPrice.isHidden = true
-        }
+    override func didselect(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath, forObject object: GeneralCollectionViewData) {
+        InitiateInstanceWithPush(vcClass: ProductDetailsViewController())
     }
     @IBAction func btnFavorite(_ sender: Any) {
     }
+    
+
 }

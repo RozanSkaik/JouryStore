@@ -10,6 +10,9 @@ import UIKit
 
 class SearchTableViewCell: GeneralTableViewCell {
 
+    @IBOutlet weak var lblPrice: UILabel!
+    @IBOutlet weak var lblDescription: UILabel!
+    @IBOutlet weak var imgSearch: UIImageView!
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code

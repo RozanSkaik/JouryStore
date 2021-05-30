@@ -10,21 +10,32 @@ import UIKit
 
 class OrderViewController: UIViewController {
 
+    @IBOutlet weak var orderTableView: GeneralTableView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setupView()
+        setupData()
+        localized()
+        fetchData()
     }
-    
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        (self.navigationController as? MainNavigationController)?.whiteBarStyle()
     }
-    */
 
+}
+extension OrderViewController{
+    func setupView(){
+        orderTableView.registerNib(NibName: "OrderTableViewCell")
+    }
+    func setupData(){
+        
+    }
+    func localized(){
+        
+    }
+    func fetchData(){
+        
+    }
 }

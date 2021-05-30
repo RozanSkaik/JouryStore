@@ -10,6 +10,12 @@ import UIKit
 
 class OrderTableViewCell: GeneralTableViewCell {
 
+    @IBOutlet weak var lblOrderNo: UILabel!
+    @IBOutlet weak var lblDate: UILabel!
+    @IBOutlet weak var lblPrice: UILabel!
+    @IBOutlet weak var lblNoOfItems: UILabel!
+    @IBOutlet weak var lblStatus: UILabel!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -20,5 +26,7 @@ class OrderTableViewCell: GeneralTableViewCell {
 
         // Configure the view for the selected state
     }
-    
+    override func didselect(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath, forObject object: GeneralTableViewData) {
+        InitiateInstanceWithPush(vcClass: OrderDetailsViewController())
+    }
 }

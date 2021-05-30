@@ -9,22 +9,37 @@
 import UIKit
 
 class ForgetPasswordViewController: UIViewController {
-
+    
+    @IBOutlet weak var txtEmail: UITextField!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setupView()
+        setupData()
+        localized()
+        fetchData()
+    }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.navigationController?.setNavigationBarHidden(false, animated: true)
+        (self.navigationController as? MainNavigationController)?.whiteBarStyle()
+        self.navigationController?.navigationBar.prefersLargeTitles = false
+    }
+    @IBAction func btnSend(_ sender: Any) {
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+}
+extension ForgetPasswordViewController{
+    func setupView(){
+        
     }
-    */
-
+    func setupData(){
+        
+    }
+    func localized(){
+        
+    }
+    func fetchData(){
+        
+    }
 }

@@ -143,6 +143,8 @@
             <connections>
                 <outlet property="imgOffer" destination="3f3-Cf-Cml" id="3q0-Ft-qQx"/>
                 <outlet property="lblOfferName" destination="9O4-8x-YgX" id="84W-94-zek"/>
+                <outlet property="lblOfferPrice" destination="vcn-zh-4Jb" id="Sk7-0K-Rtg"/>
+                <outlet property="lblOldPrice" destination="Cmg-oe-Emf" id="Qme-FL-UWw"/>
                 <outlet property="progressView" destination="pY7-Ag-u7G" id="lnb-Cf-MRH"/>
             </connections>
             <point key="canvasLocation" x="218.84057971014494" y="143.97321428571428"/>

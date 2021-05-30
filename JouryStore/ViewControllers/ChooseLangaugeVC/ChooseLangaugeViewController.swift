@@ -9,22 +9,48 @@
 import UIKit
 
 class ChooseLangaugeViewController: UIViewController {
-
+    
+    @IBOutlet weak var languageTableView: GeneralTableView!
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setupView()
+        setupData()
+        fetchData()
+        localized()
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @IBAction func btnChooseLangauge(_ sender: Any) {
+        let alert = UIAlertController(style: .actionSheet, title: "Alert".localize_, message: "changing_lang_message".localize_)
+        let okAction = UIAlertAction(title: "yes".localize_, style: UIAlertAction.Style.default) {
+            UIAlertAction in
+            let languageObject = self.languageTableView.selectedObjects.first as? Constants.ApplicationLanguages
+            L102Language.setAppleLAnguageTo(lang: languageObject?.code ?? "en")
+            DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 0.5, execute: {
+                exit(0)
+            })
+        }
+        alert.addAction(okAction)
+        alert.addAction(title: "Cancel".localize_, style: .cancel)
+        self.present(alert, animated: true, completion: nil)
     }
-    */
-
+}
+extension ChooseLangaugeViewController{
+    func setupView(){
+        languageTableView.registerNib(NibName: "ChooseLangaugeTableViewCell")
+    }
+    func setupData(){
+        languageTableView.minimumSelectionCount=1
+        for object in Constants.ApplicationLanguages.allCases {
+                   let data = GeneralTableViewData.init(reuseIdentifier: "ChooseLangaugeTableViewCell", object: object, rowHeight: nil)
+                   languageTableView.objects.append(data)
+               }
+               self.languageTableView.selectedObjects.append(Constants.ApplicationLanguages.language(UserProfile.sharedInstance.selectedLang()))
+               languageTableView.reloadData()
+    }
+    func fetchData(){
+        
+    }
+    func localized(){
+        
+    }
 }
