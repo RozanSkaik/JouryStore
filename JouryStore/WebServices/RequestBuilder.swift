@@ -10,7 +10,6 @@ import Foundation
 import UIKit
 import Alamofire
 import SwiftyJSON
-import Firebase
 import SVProgressHUD
 
 class RequestBuilder {
@@ -18,9 +17,9 @@ class RequestBuilder {
         
     static var headers: HTTPHeaders {
         var dic: HTTPHeaders = [:]
-//        dic["Authorization"] = "Bearer \(UserProfile.shared.accessToken)"
+        dic["Authorization"] = "Bearer \(UserProfile.sharedInstance.s_access_token ?? "")"
         dic["Accept"] = "application/json"
-        dic["Accept-Language"] = "ar"
+        dic["lang"] = L102Language.currentAppleLanguage()
         return dic
     }
     
@@ -91,7 +90,7 @@ class RequestBuilder {
     class func showLoader(isShowLoader: Bool) {
         if isShowLoader {
             SVProgressHUD.setDefaultMaskType(.custom)
-            SVProgressHUD.setForegroundColor(UIColor.hexColor(hex: "24A29B"))
+            SVProgressHUD.setForegroundColor(UIColor.hexColor(hex: "512C62"))
             SVProgressHUD.setBackgroundColor(UIColor.white)
             SVProgressHUD.setOffsetFromCenter(UIOffset(horizontal: UIScreen.main.bounds.width / 2, vertical: UIScreen.main.bounds.height / 2))
             SVProgressHUD.show()
@@ -102,7 +101,7 @@ class RequestBuilder {
     
     class func showLoader(inProgress: Double) {
         SVProgressHUD.setDefaultMaskType(.custom)
-        SVProgressHUD.setForegroundColor(UIColor.hexColor(hex: "24A29B"))
+        SVProgressHUD.setForegroundColor(UIColor.hexColor(hex: "512C62"))
         SVProgressHUD.setOffsetFromCenter(UIOffset(horizontal: UIScreen.main.bounds.width / 2, vertical: UIScreen.main.bounds.height / 2))
         SVProgressHUD.setBackgroundColor(UIColor.white)
         SVProgressHUD.showProgress(Float(inProgress))

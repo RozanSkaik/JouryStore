@@ -9,11 +9,19 @@
 import Foundation
 import UIKit
 import AlertsPickers
+import FDTake
+
 
 func InitiateInstanceWithPush<T: UIViewController>(mainNav : UINavigationController = AppDelegate.sharedInstance.rootNavigationController,vcClass:T,storyboard:StoryboardsInstance? = .main ,params:((T) -> Void)? = nil) -> T? {
     let vc = storyboard?.value.instantiateViewController(withIdentifier: "\(T.className_)") as! T
     params?(vc)
     mainNav.pushViewController(vc, animated: true)
+    return vc
+}
+func InitiateInstanceWithSetRoot<T: UIViewController>(mainNav : UINavigationController = AppDelegate.sharedInstance.rootNavigationController, storyboard: UIStoryboard, vcClass:T,params:((T) -> Void)? = nil) -> T? {
+    let vc = storyboard.instantiateViewController(withIdentifier: "\(T.className_)") as! T
+    params?(vc)
+    mainNav.setViewControllers([vc], animated: true)
     return vc
 }
 
@@ -57,7 +65,7 @@ extension UIViewController{
         self.present(alertController, animated: true, completion: nil)
     }
     
-    func showAlertPopUp(title: String, message: String, buttonTitle1: String = "حسناً", buttonTitle2: String = "", buttonTitle1Style: UIAlertAction.Style = .default, buttonTitle2Style: UIAlertAction.Style = .default, action1 buttonTitle1Action: @escaping (() -> Void), action2 buttonTitle2Action: @escaping (()->Void)) {
+    func showAlertPopUp(title: String, message: String, buttonTitle1: String = "OK".localize_, buttonTitle2: String = "", buttonTitle1Style: UIAlertAction.Style = .default, buttonTitle2Style: UIAlertAction.Style = .default, action1 buttonTitle1Action: @escaping (() -> Void), action2 buttonTitle2Action: @escaping (()->Void)) {
         
         let alert = UIAlertController.init(title: title, message: message, preferredStyle: .alert)
         let button1 = UIAlertAction.init(title: buttonTitle1, style: buttonTitle1Style) { (action) in
@@ -79,32 +87,41 @@ extension UIViewController{
     
     
     func showAlertError(message: String) {
-        self.showAlertPopUp(title: "تنبيه", message: message, action1: {
+        self.showAlertPopUp(title: "Alert".localize_, message: message, action1: {
         }) {
         }
     }
     func showAlertSuccess(message: String) {
-        self.showAlertPopUp(title: "نجاح",message: message,buttonTitle1: "تم", action1: {
+        self.showAlertPopUp(title: "Success".localize_,message: message,buttonTitle1: "Done".localize_, action1: {
         }) {
         }
     }
+    func showAlertSuccessWithAction(message: String,action1 buttonTitle1Action: @escaping (() -> Void)) {
+        self.showAlertPopUp(title: "Success".localize_,message: message,buttonTitle1: "Done".localize_, action1: {
+            buttonTitle1Action()
+        }) {
+            self.dismiss(animated: true, completion: nil)
+        }
+    }
     func showDeleteAlert(action1 buttonTitle1Action: @escaping (() -> Void)){
-        self.showAlertPopUp(title: "تأكيد الحذف", message: "هل تريد حذف هذا الملف ؟", buttonTitle1: "حذف", buttonTitle2: "الغاء", buttonTitle1Style: .destructive ,action1: {
+        self.showAlertPopUp(title: "Delete Confimation".localize_, message: "Are you sure need to delete?".localize_, buttonTitle1: "delete".localize_, buttonTitle2: "cancel".localize_, buttonTitle1Style: .destructive ,action1: {
             buttonTitle1Action()
         } ) {
             self.dismiss(animated: true, completion: nil)
         }
     }
-    func datePickerAlert(buttonTitle: UIButton,currentDateSelected: Date?,action1 buttonTitle1Action: @escaping ((_ currentDate: Date) -> Void)){
+    func datePickerAlert(buttonTitle: UIButton,currentDateSelected: Date?,format: String? = "yyyy/MM/dd EEEE",action1 buttonTitle1Action: @escaping ((_ currentDate: Date) -> Void)){
         let alert = UIAlertController(style: .actionSheet, title: "Choose Date".localize_)
         var currentDate: Date?
+        
         alert.addDatePicker(mode: .date, date: currentDateSelected) { date in
             currentDate = date
         }
         
         alert.addAction(title: "Choose".localize_, style: .default){ action in
             let dateFormatter = DateFormatter()
-            dateFormatter.dateFormat = "yyyy/MM/dd EEEE"
+            dateFormatter.dateFormat = format
+            dateFormatter.locale = NSLocale(localeIdentifier: "EN") as Locale?
             buttonTitle.setTitle(dateFormatter.string(from: currentDate ?? Date()), for: .normal)
             buttonTitle1Action(currentDate ?? Date())
             
@@ -124,7 +141,8 @@ extension UIViewController{
         
         alert.addAction(title: "Choose".localize_, style: .default){ action in
             let dateFormatter = DateFormatter()
-            dateFormatter.dateFormat = "hh:mm"
+            dateFormatter.dateFormat = "hh:mm:ss"
+            dateFormatter.locale = NSLocale(localeIdentifier: "EN") as Locale?
             buttonTitle.setTitle(dateFormatter.string(from: currentDate ?? Date()), for: .normal)
             buttonTitle1Action(currentDate ?? Date())
             
@@ -134,6 +152,21 @@ extension UIViewController{
             self.dismiss(animated: true, completion: nil)
         }
         alert.show()
+    }
+    func fdTake_action(_ sender:UIView, completionBlock: @escaping ((_ photo: UIImage, _ info: [AnyHashable: Any]) -> Void))  {
+        let fdTake = FDTakeController()
+        fdTake.presentingView = sender
+        fdTake.allowsVideo = false
+        fdTake.cancelText = "Cancel".localize_
+        fdTake.chooseFromLibraryText = "ChooseFromLibrary".localize_
+        fdTake.chooseFromPhotoRollText = "ChooseFromPhotoRoll".localize_
+        fdTake.takePhotoText = "TakePhoto".localize_
+        fdTake.takeVideoText = "TakeVideo".localize_
+        fdTake.noSourcesText = "NoSources".localize_
+        fdTake.present()
+        fdTake.didGetPhoto = {(_ photo: UIImage, _ info: [AnyHashable : Any]) in
+            completionBlock(photo,info)
+        }
     }
 //    
 //    

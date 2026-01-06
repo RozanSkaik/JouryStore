@@ -8,16 +8,15 @@
 
 import UIKit
 import FSPagerView
-//import Kingfisher
 
 class HomeViewController: UIViewController {
     
     @IBOutlet weak var collectionView: GeneralCollectionView!
-    @IBOutlet weak var sellerCollectionView: GeneralCollectionView!
+    @IBOutlet weak var offerCollectionView: GeneralCollectionView!
     @IBOutlet weak var pagerView: FSPagerView!
     @IBOutlet weak var pagerControl: FSPageControl!
     
-    var imagesName: [String] = ["img_test_slider","img_test_slider","img_test_slider"]
+    var adsArray = [TAds]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -34,10 +33,11 @@ class HomeViewController: UIViewController {
     }
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        let collectionViewCellWidth = 300
-        let collectionViewCellHeight = 190
-        collectionView.cellSize(CGSize(width: collectionViewCellWidth, height: collectionViewCellHeight))
+        let size = CGSize(width:  (collectionView.width - 100), height: 150)
+        collectionView.cellSize(size)
+        offerCollectionView.cellSize(CGSize(width: 170, height: 250))
         collectionView.collectionViewLayout.invalidateLayout()
+        offerCollectionView.collectionViewLayout.invalidateLayout()
     }
     @IBAction func btnSeeAllCategories(_ sender: Any) {
         self.tabBarController?.selectedIndex = 1
@@ -52,11 +52,10 @@ class HomeViewController: UIViewController {
 extension HomeViewController{
     func setupView(){
         self.navigationController?.setNavigationBarHidden(false, animated: true)
-        pagerView.setupPager(pageControl: self.pagerControl, imagesName: self.imagesName)
         pagerView.delegate = self
         pagerView.dataSource = self
         collectionView.registerNib(NibName: "CategoryCollectionViewCell")
-        sellerCollectionView.registerNib(NibName: "OfferCollectionViewCell")
+        offerCollectionView.registerNib(NibName: "OfferCollectionViewCell")
     }
     func setupData(){
         
@@ -65,21 +64,32 @@ extension HomeViewController{
         
     }
     func fetchData(){
+        //Categories Request
         let request = HomeRequest(.home)
+        self.collectionView.showLodaerWhileReuqest = true
         self.collectionView.withIdentifier(identifier: "CategoryCollectionViewCell").withRequest(request: request).parsingObjectFunc { (obj) -> [Any] in
+            self.adsArray =  obj.ads
+            self.pagerView.setupPager(pageControl: self.pagerControl, imagesName: self.adsArray)
+            self.pagerView.reloadData()
+            
             return obj.categories
+        }.buildRequest()
+        
+        //Offer Request
+        self.offerCollectionView.withIdentifier(identifier: "OfferCollectionViewCell").withRequest(request: request).parsingObjectFunc { (obj) -> [Any] in
+            return obj.offers
         }.buildRequest()
     }
     
 }
 extension HomeViewController: FSPagerViewDelegate , FSPagerViewDataSource{
     func numberOfItems(in pagerView: FSPagerView) -> Int {
-        return self.imagesName.count
+        return self.adsArray.count
     }
     
     func pagerView(_ pagerView: FSPagerView, cellForItemAt index: Int) -> FSPagerViewCell {
         let cell = pagerView.dequeueReusableCell(withReuseIdentifier: "cell", at: index)
-        cell.imageView?.image = self.imagesName[index].image_
+        cell.imageView?.sd_setImage_(urlString: self.adsArray[index].sImage?.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed) ?? "",placeholderImage: "img_test_slider".image_)
         cell.imageView?.contentMode = .scaleAspectFill
         cell.imageView?.clipsToBounds = true
         return cell

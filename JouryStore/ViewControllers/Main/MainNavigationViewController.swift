@@ -13,7 +13,7 @@ class MainNavigationController: UINavigationController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        setRootNavigationController();
+        setRootNavigationController()
 //        setupCustomBackButton();
     }
     
@@ -24,6 +24,7 @@ extension MainNavigationController {
         AppDelegate.sharedInstance.rootNavigationController = self
         AppDelegate.sharedInstance.route()
     }
+    
     func setupCustomBackButton() {
         let BarButtonItemAppearance = UIBarButtonItem.appearance()
         BarButtonItemAppearance.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.clear], for: .normal)
@@ -82,5 +83,17 @@ extension MainNavigationController {
         self.navigationBar.titleTextAttributes = [.foregroundColor:UIColor.init(named:"#512C62") ?? UIColor.clear,  NSAttributedString.Key.font: UIFont.systemFont(ofSize: 25)]
         self.navigationBar.isTranslucent = false
         self.navigationBar.prefersLargeTitles = false
+    }
+    func transparentBarStyle(){
+        self.navigationBar.isHidden=false;
+        self.navigationBar.setBackgroundImage(UIImage(), for: .default) //UIImage.init(named: "transparent.png")
+        self.navigationBar.shadowImage = UIImage()
+        self.navigationBar.isTranslucent = true
+        self.navigationBar.hideBottomHairline();
+        self.navigationBar.barTintColor = .clear
+        self.navigationBar.titleTextAttributes = [.foregroundColor: UIColor.init(named:"#4A4A4A") ?? UIColor.clear]
+        self.navigationBar.isTranslucent=true;
+        self.navigationBar.prefersLargeTitles = false
+        
     }
 }

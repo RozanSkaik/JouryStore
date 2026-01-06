@@ -14,20 +14,27 @@ class CategoryCollectionViewCell: GeneralCollectionViewCell {
     @IBOutlet weak var lblCategoryDescription: UILabel!
     @IBOutlet weak var lblCategoryName: UILabel!
     
+    var categoryObj: TCategory?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
     }
     override func configerCell() {
         if let obj = self.object.object as? TCategory{
-            imgCategory.sd_setImage_(urlString: obj.sImage ?? "", placeholderImage: "img_test_category".image_)
+            categoryObj = obj
+            imgCategory.sd_setImage_(urlString: obj.sImage?.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed) ?? "", placeholderImage: "img_test_category".image_)
             lblCategoryName.text = obj.sName
             lblCategoryDescription.text = obj.sDescription
         }
         
     }
     @IBAction func btnView(_ sender: Any) {
-        InitiateInstanceWithPush(vcClass: ProductViewController())
+        let vc = InitiateInstanceWithPush(vcClass: ProductViewController())
+        vc?.categoryObj = categoryObj
     }
-
+    override func didselect(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath, forObject object: GeneralCollectionViewData) {
+        let vc = InitiateInstanceWithPush(vcClass: ProductViewController())
+        vc?.categoryObj = categoryObj
+    }
 }

@@ -10,7 +10,7 @@ import Foundation
 import FSPagerView
 
 extension FSPagerView{
-    public func setupPager(pageControl: FSPageControl, imagesName: [String]){
+    public func setupPager(pageControl: FSPageControl, imagesName: [Any]){
         self.register(FSPagerViewCell.self, forCellWithReuseIdentifier: "cell")
                    self.itemSize = FSPagerView.automaticSize
         pageControl.numberOfPages = imagesName.count

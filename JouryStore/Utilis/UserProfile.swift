@@ -11,13 +11,6 @@ import UIKit
 //import MagicalRecord
 //import LGSideMenuController
 
-enum ViewControllersOfSideMenu: NSString {
-       case FilterOfExaminationFormViewController
-       var vc: UIViewController?{
-           return UIStoryboard.main.instantiateViewController(withIdentifier: self.rawValue as String)
-       }
-}
-
 class UserProfile: NSObject {
     static let sharedInstance = UserProfile()
 
@@ -67,7 +60,28 @@ class UserProfile: NSObject {
             UserDefaults.standard.synchronize()
         }
     }
-    var accessToken: String? {
+    var isFavorite: Bool? {
+        get {
+            return UserDefaults.standard.value(forKey: "isFavorite") as? Bool
+        }
+        set {
+            UserDefaults.standard.setValue(newValue, forKey: "isFavorite")
+            UserDefaults.standard.synchronize()
+        }
+    }
+    
+    
+    var favoriteIDArr: [Int]? {
+        set{
+            let defaults = UserDefaults.standard
+            defaults.set(newValue, forKey: "SavedIntArray")
+        }get{
+           let defaults = UserDefaults.standard
+           let array = defaults.array(forKey: "SavedIntArray")  as? [Int] ?? [Int]()
+            return array
+        }
+    }
+    var s_access_token: String? {
          get {
              return UserDefaults.standard.value(forKey: "s_access_token") as? String
          }
@@ -78,9 +92,19 @@ class UserProfile: NSObject {
          }
      }
     
-//    var currentUser: TUser? {
-//        return TUser.mr_findFirst(with: NSPredicate(format: "pk_i_id = %@", (self.currentUserID?.stringValue ?? "" )))
-//    }
+    var currentUser: TUser? {
+        get{
+            let decoded  = UserDefaults.standard.data(forKey: "user")
+            let decodedTeams = NSKeyedUnarchiver.unarchiveObject(with: decoded ?? Data()) as? TUser
+            return decodedTeams
+        }
+        set{
+            var userDefaults = UserDefaults.standard
+            let encodedData: Data = NSKeyedArchiver.archivedData(withRootObject: newValue)
+            userDefaults.set(encodedData, forKey: "user")
+            userDefaults.synchronize()
+        }
+    }
 //
 //    func openMenuBaseedOnLang(_ viewController: ViewControllersOfSideMenu) -> Void {
 //        let sideMenuController = AppDelegate.sharedInstance.sideMenuController
@@ -124,4 +148,9 @@ class UserProfile: NSObject {
 //        }
 //        return NLSideMenuViewController.sharedInstance
 //    }
+    func logout() {
+        UserProfile.sharedInstance.s_access_token = nil
+        UserProfile.sharedInstance.currentUserID = nil
+        InitiateInstanceWithSetRoot(storyboard: UIStoryboard.main, vcClass: LoginViewController())
+    }
 }

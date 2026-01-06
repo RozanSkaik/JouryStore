@@ -12,6 +12,8 @@ class ProductViewController: UIViewController {
 
     @IBOutlet weak var productCollectionView: GeneralCollectionView!
     
+    var categoryObj: TCategory?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupView()
@@ -21,13 +23,14 @@ class ProductViewController: UIViewController {
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        (self.navigationController as? MainNavigationController)?.navigationItem.title = categoryObj?.sName
+        self.title = categoryObj?.sName
         (self.navigationController as? MainNavigationController)?.whiteBarStyle()
     }
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        let collectionViewCellWidth = (productCollectionView.width / 3) + 30
-        let collectionViewCellHeight =  collectionViewCellWidth + 50
-        productCollectionView.cellSize(CGSize(width: collectionViewCellWidth, height: collectionViewCellHeight))
+        let collectionViewCellWidth = (productCollectionView.width / 2) - 35
+        productCollectionView.cellSize(CGSize(width: collectionViewCellWidth, height: 240.0))
         productCollectionView.collectionViewLayout.invalidateLayout()
     }
 }
@@ -42,6 +45,12 @@ extension ProductViewController{
         
     }
     func fetchData(){
-        
+        let request = ProductRequest(.product)
+        request.category_id = "\(categoryObj?.id ?? 0)"
+        self.productCollectionView.showLodaerWhileReuqest = true
+        self.productCollectionView.withIdentifier(identifier: "ProductCollectionViewCell").withRequest(request: request).parsingObjectFunc { (obj) -> [Any] in
+            return obj.products
+        }.buildRequest()
+        productCollectionView.setupCollectionView()
     }
 }

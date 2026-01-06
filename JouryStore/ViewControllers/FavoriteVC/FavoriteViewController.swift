@@ -10,27 +10,29 @@ import UIKit
 
 class FavoriteViewController: UIViewController {
     
-    @IBOutlet weak var tableView: GeneralTableView!
+    @IBOutlet weak var favoriteTableView: GeneralTableView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupView()
         setupData()
         localized()
-        fetchData()
+        
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.tabBarController?.navigationItem.title = "FavoriteViewController.title".localize_
         (self.tabBarController as? MainTabBarController)?.mainBarStyle()
-//        (self.navigationController as? MainNavigationController)?.whiteBarStyle()
+        fetchData()
     }
     
 }
 extension FavoriteViewController{
     func setupView(){
-        tableView.registerNib(NibName: "FavoriteTableViewCell")
+        favoriteTableView.registerNib(NibName: "FavoriteTableViewCell")
+        favoriteTableView.rowHeightGlobal = 150
+        
     }
     func setupData(){
         
@@ -39,6 +41,11 @@ extension FavoriteViewController{
         
     }
     func fetchData(){
-        
+        let request = FavoriteRequest(.favorite)
+        self.favoriteTableView.showLoaderWhileRequest = true
+        self.favoriteTableView.withIdentifier(identifier: "FavoriteTableViewCell").withRequest(request: request).parsingObjectFunc { (obj) -> [Any] in
+            return obj.favorites
+        }.buildRequest()
+        self.favoriteTableView.RefreshTableView()
     }
 }

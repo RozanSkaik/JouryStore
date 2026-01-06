@@ -23,11 +23,18 @@ class OrderViewController: UIViewController {
         super.viewWillAppear(animated)
         (self.navigationController as? MainNavigationController)?.whiteBarStyle()
     }
-
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        if let parent = (AppDelegate.sharedInstance.rootNavigationController.viewControllers.last as? CompleteThePurchaseViewController){
+             navigationController?.popToRootViewController(animated: true)
+        }
+    }
+    
 }
 extension OrderViewController{
     func setupView(){
         orderTableView.registerNib(NibName: "OrderTableViewCell")
+        orderTableView.rowHeightGlobal = 160
     }
     func setupData(){
         
@@ -36,6 +43,11 @@ extension OrderViewController{
         
     }
     func fetchData(){
-        
+        let request = OrderRequest(.order)
+        self.orderTableView.showLoaderWhileRequest = true
+        orderTableView.RefreshTableView()
+        self.orderTableView.withIdentifier(identifier: "OrderTableViewCell").withRequest(request: request).parsingObjectFunc { (obj) -> [Any] in
+            return obj.orders
+        }.buildRequest()
     }
 }

@@ -6,13 +6,33 @@
   Copyright © 2021 Rozan Skaik. All rights reserved.
 */
 //MARK: COMMON
+"AddressStore" = "Gaza, khaled bn Al waleed st., Joury store for gift and flowers";
 "Skip" = "Skip";
 "Search" = "Search";
 "Choose Date" = "Choose Date";
 "Choose" = "Choose";
 "Cancel" = "Cancel";
+"OK" = "Ok";
+"ConfirmPassword" = "Please make sure that the password matches";
+"Do you need to logout?" =  "Do you need to logout?";
 "Number of Items" = "Number of Items: ";
 "Alert" = "Alert";
+"Success" = "Success";
+"Done" = "Done";
+"No Data To Show" = "No Data To Show";
+"dateValidation" = "Please select date";
+"timeValidation" = "Please select time";
+"Capture image"                                                                   = "Capture image";
+"ChooseFromLibrary"                                                               = "Choose from Library";
+"ChooseFromPhotoRoll"                                                             = "Choose from Photo Roll";
+"NoSources"                                                                       = "There are no sources available to select a photo";
+"TakePhoto"                                                                       = "Take Photo";
+"Note" = "Note";
+"TextFeildValidation"                                                             = "Sorry, The %@ is required";
+"MobileNumberInvalid"                                                             = "Invalid mobile number";
+"In Progress" = "In Progress";
+"Delivered" = "Delivered";
+"Please Add product to cart before" = "Please Add product to cart before";
 //MARK: TutorialViewController
 "TutorialViewController.lblTitle.text" = "Joury";
 "TutorialViewController.lblDescription.text" = "The e-shopping app is concerned with selling gifts and flowers.";
@@ -33,6 +53,7 @@
 "LoginViewController.lblNewAccount.text" = "Don't have account ?";
 "LoginViewController.btnSignUp.title" = "SIGN UP";
 "ForgetPasswordViewController.lblForget.text" = "Reset Password";
+"ForgetPasswordViewController.lblVerfication.text" = "Please check the email after send to get verfication code";
 "ForgetPasswordViewController.btnSend.text" = "Send";
 
 //MARK: SignUpViewController
@@ -73,6 +94,7 @@
 //MARK: CartViewController
 "CartViewController.title" = "My Cart";
 "CartViewController.btnBuyNow.title" = "Complete the Purchase";
+"CartViewController.alertDeleteProductFromCartMessage.message" = "Do you want to remove the product from the cart?";
 
 //MARK: CompleteThePurchaseViewController
 "CompleteThePurchaseViewController.title" = "Complete the Purchase";
@@ -84,6 +106,8 @@
 "CompleteThePurchaseViewController.lblMobile.text" = "Mobile";
 "CompleteThePurchaseViewController.txtMobile.placehoder" = "Enter your Mobile Number";
 "CompleteThePurchaseViewController.lblAddress.text" = "Address";
+"CompleteThePurchaseViewController.lblNote.text" = "Note";
+"CompleteThePurchaseViewController.txtNote.text" = "Enter your note about order";
 "CompleteThePurchaseViewController.txtAddress.placehoder" = "Enter a clear Address";
 "CompleteThePurchaseViewController.lblDate.text" = "Date";
 "CompleteThePurchaseViewController.btnDate.title" = "Select Date";
@@ -94,6 +118,7 @@
 "CompleteThePurchaseViewController.lblShippingPrice.text" = "Shipping Price";
 "CompleteThePurchaseViewController.lblTotal.text" = "Total";
 "CompleteThePurchaseViewController.btnConfirmPurchase.title" = "Confirm Purchase";
+
 
 
 
@@ -109,9 +134,10 @@
 
 //MARK: ProductViewController
 "ProductViewController.title" = "Flower";
+"ProductViewController.price" = "Price: ";
 
 //MARK: ProductDetailsController
-"ProductDetailsController.title" = "Tulip Flower";
+"ProductDetailsController.title" = "Product Details";
 "ProductDetailsController.btnAddToCart.title" = "ADD TO CART";
 "ProductDetailsController.lblSimiler.text" = "Similar Products";
 
@@ -152,10 +178,12 @@
 
 //MARK: ChangePasswordViewController
 "ChangePasswordViewController.title" = "Change Password";
-"ChangePasswordViewController.lblPassword.text" = "Password";
+"ChangePasswordViewController.lblHint.text" = "Please enter your verification code that was sent to your email and enter new password";
+"ChangePasswordViewController.lblCode.text" = "Your Code";
+"ChangePasswordViewController.lblPassword.text" = "New Password";
 "ChangePasswordViewController.lblConfirmPassword.text" = "Confirm Password";
 "ChangePasswordViewController.btnCancel.title" = "Cancel";
-"ChangePasswordViewController.btnSave.title" = "Save";
+"ChangePasswordViewController.btnSave.title" = "Reset Password";
 
 //MARK: SearchViewController
 "SearchViewController.title" = "Search";
@@ -165,7 +193,7 @@
 "FilterViewController.btnClear.title" = "Clear All";
 "FilterViewController.lblSort.text" = "SORT";
 "FilterViewController.lblOffer.text" = "Best Offers";
-"FilterViewController.lblPriceLow.text" = "Price (Low To High)";
+"FilterViewController.lblPriceLow.text" = "Price";
 "FilterViewController.lblPriceHigh.text" = "Price (High To Low)";
 "FilterViewController.lblCategories.text" = "Categories";
 "FilterViewController.btnDone.title" = "Done";

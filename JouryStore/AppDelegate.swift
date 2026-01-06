@@ -8,7 +8,6 @@
 
 import UIKit
 import IQKeyboardManagerSwift
-import Firebase
 
 extension UIStoryboard {
     static let main : UIStoryboard! = UIStoryboard(name: "Main", bundle: nil)
@@ -47,7 +46,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Use this method to release any resources that were specific to the discarded scenes, as they will not return.
     }
     func route(){
-        if UserProfile.sharedInstance.accessToken != nil {
+        if UserProfile.sharedInstance.s_access_token != nil {
             if let vc:MainTabBarController = UIStoryboard.main.instantiateViewController(withIdentifier:"MainTabBarController") as? MainTabBarController{
                 self.rootNavigationController.viewControllers = [vc];
             }

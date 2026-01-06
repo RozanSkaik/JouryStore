@@ -26,7 +26,7 @@ class TopOfferViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         let collectionViewCellWidth = (offerCollectionView.width / 3) + 30
-        let collectionViewCellHeight =  collectionViewCellWidth + 50
+        let collectionViewCellHeight =  collectionViewCellWidth + 80
         offerCollectionView.cellSize(CGSize(width: collectionViewCellWidth, height: collectionViewCellHeight))
         offerCollectionView.collectionViewLayout.invalidateLayout()
     }
@@ -42,6 +42,12 @@ extension TopOfferViewController{
         
     }
     func fetchData(){
-        
+        let request = OfferRequest(.offer)
+        self.offerCollectionView.showLodaerWhileReuqest = true
+        self.offerCollectionView.withIdentifier(identifier: "OfferCollectionViewCell").withRequest(request: request).parsingObjectFunc { (obj) -> [Any] in
+            return obj.offers
+        }.buildRequest()
+        offerCollectionView.setupCollectionView()
+
     }
 }

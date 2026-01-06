@@ -58,6 +58,18 @@ class AccountTableViewCell: GeneralTableViewCell {
             case .contactUs:
                 break
             case .logout:
+                let alert = UIAlertController(title: "Alert".localize_, message: "Do you need to logout?".localize_, preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "Cancel".localize_, style: .cancel, handler: { action in
+                    
+                }))
+                alert.addAction(UIAlertAction(title: "OK".localize_, style: .default, handler: { action in
+                    UserProfile.sharedInstance.s_access_token = nil
+                    UserProfile.sharedInstance.currentUserID = nil
+                    UserProfile.sharedInstance.currentUser = nil
+
+                    InitiateInstanceWithSetRoot(storyboard: UIStoryboard.main, vcClass: LoginViewController())
+                }))
+                self.parentVC.present(alert, animated: true, completion: nil)
                 break
             }
         }

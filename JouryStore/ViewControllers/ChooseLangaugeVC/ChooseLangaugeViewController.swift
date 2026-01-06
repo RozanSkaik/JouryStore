@@ -41,11 +41,11 @@ extension ChooseLangaugeViewController{
     func setupData(){
         languageTableView.minimumSelectionCount=1
         for object in Constants.ApplicationLanguages.allCases {
-                   let data = GeneralTableViewData.init(reuseIdentifier: "ChooseLangaugeTableViewCell", object: object, rowHeight: nil)
-                   languageTableView.objects.append(data)
-               }
-               self.languageTableView.selectedObjects.append(Constants.ApplicationLanguages.language(UserProfile.sharedInstance.selectedLang()))
-               languageTableView.reloadData()
+            let data = GeneralTableViewData.init(reuseIdentifier: "ChooseLangaugeTableViewCell", object: object, rowHeight: nil)
+            languageTableView.objects.append(data)
+        }
+        self.languageTableView.selectedObjects.append(Constants.ApplicationLanguages.language(UserProfile.sharedInstance.selectedLang()))
+        languageTableView.reloadData()
     }
     func fetchData(){
         

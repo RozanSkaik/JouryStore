@@ -17,5 +17,11 @@ class BaseFile {
     var name: String?
     
     var mimeType: String?
-        
+    init(fileData: Data, parameterName: String, fileName: String, mimeType: String? = nil) {
+        self.data = fileData
+        self.paramName = parameterName
+        self.name = fileName
+        self.mimeType = mimeType ?? fileData.mimeType
+//        super.init()
+    }
 }

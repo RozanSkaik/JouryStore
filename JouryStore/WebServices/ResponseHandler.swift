@@ -17,6 +17,7 @@ class ResponseHandler {
         debugPrint("************************* Request *************************")
         debugPrint("The url: \(url.absoluteString)")
         RequestBuilder.showLoader(isShowLoader: false)
+        response.error?.errorDescription
         switch response.result {
         case .success(let data):
             do {
@@ -25,7 +26,14 @@ class ResponseHandler {
                 if response.success == true{
                     success(response)
                 }else{
-                    RequestBuilder.shared.parentViewController?.showAlertError(message: response.message ?? "")
+                    if response.message != ""{
+                        RequestBuilder.shared.parentViewController?.showAlertError(message: response.message ?? "")
+                    }else if response.messageError != ""{
+                        RequestBuilder.shared.parentViewController?.showAlertError(message: response.messageError ?? "")
+                    }else{
+                        RequestBuilder.shared.parentViewController?.showAlertError(message: response.message2 ?? "")
+                    }
+                    
                 }
                 debugPrint("Methods: \(request.method.rawValue)")
                 debugPrint("Response: \(json.dictionaryValue)")
@@ -39,6 +47,7 @@ class ResponseHandler {
             break
         case .failure(let error):
             debugPrint(error.localizedDescription)
+            RequestBuilder.shared.parentViewController?.showAlertError(message: error.localizedDescription)
             failure(error)
             break
         }

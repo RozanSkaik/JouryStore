@@ -7,14 +7,10 @@ target 'JouryStore' do
   pod 'FSPagerView' , '0.8.2'
   pod 'SwifterSwift' , '5.1.0'
   pod 'IQKeyboardManagerSwift', '6.2.1'
-  pod 'DZNEmptyDataSet'
+  pod 'DZNEmptyDataSet',:git => 'https://gitlab.com/mja050/dznemptydataset.git'
+  pod 'FDTake', :git => 'https://gitlab.com/mja050/fdtake.git'
+  pod 'Presentr', '1.9'
   pod 'SwiftyJSON', '5.0.0'
-  pod 'Firebase/Analytics'
-  pod 'Firebase/Auth'
-  pod 'Firebase/Analytics'
-  pod 'Firebase/Database'
-  pod 'Firebase/Storage'
-  pod 'Firebase/Messaging'
   pod 'SwiftPullToRefresh'
   pod 'SVProgressHUD'
   pod 'SwiftyOnboard'
@@ -22,6 +18,9 @@ target 'JouryStore' do
   pod 'Alamofire', '~> 5.0.0-rc.2'
   pod 'SDWebImage', '5.6.0'
   pod 'AlertsPickers',:git => "https://gitlab.com/mja050/AlertsPickersPod.git"
+  pod 'RangeSeekSlider', '1.8.0'
+  pod 'PhoneNumberKit', '3.3.3'
+
   
   # Pods for JouryStore
   

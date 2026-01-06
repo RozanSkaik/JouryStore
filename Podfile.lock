@@ -2,108 +2,17 @@ PODS:
   - Alamofire (5.0.5)
   - AlertsPickers (1.2)
   - DZNEmptyDataSet (1.8.1)
-  - Firebase/Analytics (7.3.0):
-    - Firebase/Core
-  - Firebase/Auth (7.3.0):
-    - Firebase/CoreOnly
-    - FirebaseAuth (~> 7.3.0)
-  - Firebase/Core (7.3.0):
-    - Firebase/CoreOnly
-    - FirebaseAnalytics (= 7.3.0)
-  - Firebase/CoreOnly (7.3.0):
-    - FirebaseCore (= 7.3.0)
-  - Firebase/Database (7.3.0):
-    - Firebase/CoreOnly
-    - FirebaseDatabase (~> 7.3.0)
-  - Firebase/Messaging (7.3.0):
-    - Firebase/CoreOnly
-    - FirebaseMessaging (~> 7.3.0)
-  - Firebase/Storage (7.3.0):
-    - Firebase/CoreOnly
-    - FirebaseStorage (~> 7.3.0)
-  - FirebaseAnalytics (7.3.0):
-    - FirebaseCore (~> 7.0)
-    - FirebaseInstallations (~> 7.0)
-    - GoogleAppMeasurement (= 7.3.0)
-    - GoogleUtilities/AppDelegateSwizzler (~> 7.0)
-    - GoogleUtilities/MethodSwizzler (~> 7.0)
-    - GoogleUtilities/Network (~> 7.0)
-    - "GoogleUtilities/NSData+zlib (~> 7.0)"
-    - nanopb (~> 2.30906.0)
-  - FirebaseAuth (7.3.0):
-    - FirebaseCore (~> 7.0)
-    - GoogleUtilities/AppDelegateSwizzler (~> 7.0)
-    - GoogleUtilities/Environment (~> 7.0)
-    - GTMSessionFetcher/Core (~> 1.4)
-  - FirebaseCore (7.3.0):
-    - FirebaseCoreDiagnostics (~> 7.0)
-    - GoogleUtilities/Environment (~> 7.0)
-    - GoogleUtilities/Logger (~> 7.0)
-  - FirebaseCoreDiagnostics (7.3.0):
-    - GoogleDataTransport (~> 8.0)
-    - GoogleUtilities/Environment (~> 7.0)
-    - GoogleUtilities/Logger (~> 7.0)
-    - nanopb (~> 2.30906.0)
-  - FirebaseDatabase (7.3.0):
-    - FirebaseCore (~> 7.0)
-    - leveldb-library (~> 1.22)
-  - FirebaseInstallations (7.3.0):
-    - FirebaseCore (~> 7.0)
-    - GoogleUtilities/Environment (~> 7.0)
-    - GoogleUtilities/UserDefaults (~> 7.0)
-    - PromisesObjC (~> 1.2)
-  - FirebaseInstanceID (7.3.0):
-    - FirebaseCore (~> 7.0)
-    - FirebaseInstallations (~> 7.0)
-    - GoogleUtilities/Environment (~> 7.0)
-    - GoogleUtilities/UserDefaults (~> 7.0)
-  - FirebaseMessaging (7.3.0):
-    - FirebaseCore (~> 7.0)
-    - FirebaseInstanceID (~> 7.0)
-    - GoogleUtilities/AppDelegateSwizzler (~> 7.0)
-    - GoogleUtilities/Environment (~> 7.0)
-    - GoogleUtilities/Reachability (~> 7.0)
-    - GoogleUtilities/UserDefaults (~> 7.0)
-  - FirebaseStorage (7.3.0):
-    - FirebaseCore (~> 7.0)
-    - GTMSessionFetcher/Core (~> 1.4)
+  - FDTake (3.0.0)
   - FSPagerView (0.8.2)
-  - GoogleAppMeasurement (7.3.0):
-    - GoogleUtilities/AppDelegateSwizzler (~> 7.0)
-    - GoogleUtilities/MethodSwizzler (~> 7.0)
-    - GoogleUtilities/Network (~> 7.0)
-    - "GoogleUtilities/NSData+zlib (~> 7.0)"
-    - nanopb (~> 2.30906.0)
-  - GoogleDataTransport (8.1.0):
-    - nanopb (~> 2.30906.0)
-  - GoogleUtilities/AppDelegateSwizzler (7.1.1):
-    - GoogleUtilities/Environment
-    - GoogleUtilities/Logger
-    - GoogleUtilities/Network
-  - GoogleUtilities/Environment (7.1.1):
-    - PromisesObjC (~> 1.2)
-  - GoogleUtilities/Logger (7.1.1):
-    - GoogleUtilities/Environment
-  - GoogleUtilities/MethodSwizzler (7.1.1):
-    - GoogleUtilities/Logger
-  - GoogleUtilities/Network (7.1.1):
-    - GoogleUtilities/Logger
-    - "GoogleUtilities/NSData+zlib"
-    - GoogleUtilities/Reachability
-  - "GoogleUtilities/NSData+zlib (7.1.1)"
-  - GoogleUtilities/Reachability (7.1.1):
-    - GoogleUtilities/Logger
-  - GoogleUtilities/UserDefaults (7.1.1):
-    - GoogleUtilities/Logger
-  - GTMSessionFetcher/Core (1.5.0)
   - IQKeyboardManagerSwift (6.2.1)
-  - leveldb-library (1.22)
-  - nanopb (2.30906.0):
-    - nanopb/decode (= 2.30906.0)
-    - nanopb/encode (= 2.30906.0)
-  - nanopb/decode (2.30906.0)
-  - nanopb/encode (2.30906.0)
-  - PromisesObjC (1.2.11)
+  - PhoneNumberKit (3.3.3):
+    - PhoneNumberKit/PhoneNumberKitCore (= 3.3.3)
+    - PhoneNumberKit/UIKit (= 3.3.3)
+  - PhoneNumberKit/PhoneNumberKitCore (3.3.3)
+  - PhoneNumberKit/UIKit (3.3.3):
+    - PhoneNumberKit/PhoneNumberKitCore
+  - Presentr (1.9)
+  - RangeSeekSlider (1.8.0)
   - SDWebImage (5.6.0):
     - SDWebImage/Core (= 5.6.0)
   - SDWebImage/Core (5.6.0)
@@ -137,14 +46,13 @@ PODS:
 DEPENDENCIES:
   - Alamofire (~> 5.0.0-rc.2)
   - AlertsPickers (from `https://gitlab.com/mja050/AlertsPickersPod.git`)
-  - DZNEmptyDataSet
-  - Firebase/Analytics
-  - Firebase/Auth
-  - Firebase/Database
-  - Firebase/Messaging
-  - Firebase/Storage
+  - DZNEmptyDataSet (from `https://gitlab.com/mja050/dznemptydataset.git`)
+  - FDTake (from `https://gitlab.com/mja050/fdtake.git`)
   - FSPagerView (= 0.8.2)
   - IQKeyboardManagerSwift (= 6.2.1)
+  - PhoneNumberKit (= 3.3.3)
+  - Presentr (= 1.9)
+  - RangeSeekSlider (= 1.8.0)
   - SDWebImage (= 5.6.0)
   - SVProgressHUD
   - SwifterSwift (= 5.1.0)
@@ -156,26 +64,11 @@ DEPENDENCIES:
 SPEC REPOS:
   trunk:
     - Alamofire
-    - DZNEmptyDataSet
-    - Firebase
-    - FirebaseAnalytics
-    - FirebaseAuth
-    - FirebaseCore
-    - FirebaseCoreDiagnostics
-    - FirebaseDatabase
-    - FirebaseInstallations
-    - FirebaseInstanceID
-    - FirebaseMessaging
-    - FirebaseStorage
     - FSPagerView
-    - GoogleAppMeasurement
-    - GoogleDataTransport
-    - GoogleUtilities
-    - GTMSessionFetcher
     - IQKeyboardManagerSwift
-    - leveldb-library
-    - nanopb
-    - PromisesObjC
+    - PhoneNumberKit
+    - Presentr
+    - RangeSeekSlider
     - SDWebImage
     - SVProgressHUD
     - SwifterSwift
@@ -187,35 +80,32 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   AlertsPickers:
     :git: https://gitlab.com/mja050/AlertsPickersPod.git
+  DZNEmptyDataSet:
+    :git: https://gitlab.com/mja050/dznemptydataset.git
+  FDTake:
+    :git: https://gitlab.com/mja050/fdtake.git
 
 CHECKOUT OPTIONS:
   AlertsPickers:
     :commit: ab07e72debd4dea343770f58b82bc5be75310c3a
     :git: https://gitlab.com/mja050/AlertsPickersPod.git
+  DZNEmptyDataSet:
+    :commit: 77c8f75892f3337bacfd93039cdd760c666d227a
+    :git: https://gitlab.com/mja050/dznemptydataset.git
+  FDTake:
+    :commit: 84d525859e550e7a5b9dac0800d68cd0e57f8a09
+    :git: https://gitlab.com/mja050/fdtake.git
 
 SPEC CHECKSUMS:
   Alamofire: df2f8f826963b08b9a870791ad48e07a10090b2e
   AlertsPickers: 8385b6f1d32f3abbfcca31fa76240d16981be45f
-  DZNEmptyDataSet: 9525833b9e68ac21c30253e1d3d7076cc828eaa7
-  Firebase: 26223c695fe322633274198cb19dca8cb7e54416
-  FirebaseAnalytics: 2580c2d62535ae7b644143d48941fcc239ea897a
-  FirebaseAuth: c224a0cf1afa0949bd5c7bfcf154b4f5ce8ddef2
-  FirebaseCore: 4d3c72622ce0e2106aaa07bb4b2935ba2c370972
-  FirebaseCoreDiagnostics: d50e11039e5984d92c8a512be2395f13df747350
-  FirebaseDatabase: 22199cb121a527ae59df646d61426fbb12f5627a
-  FirebaseInstallations: 971df89b48ae5ee4cc2bf6935f3857a525d28550
-  FirebaseInstanceID: 5ccdee6a84e6b4bb5316de0a8cd88bc749ba490d
-  FirebaseMessaging: 68d1bcb14880189558a8ae57167abe0b7e417232
-  FirebaseStorage: 5002b1895bfe74a5ce92ad54f966e6162d0da2e5
+  DZNEmptyDataSet: b94434220f87d9dda46660eb4f07a424778e93b4
+  FDTake: c3caa7a39f2d9b710a04b1c28657ee16626f7826
   FSPagerView: 816a18842306973cc7cc6df8a5332272f7815c30
-  GoogleAppMeasurement: 8d3c0aeede16ab7764144b5a4ca8e1d4323841b7
-  GoogleDataTransport: 116c84c4bdeb76be2a7a46de51244368f9794eab
-  GoogleUtilities: 3dc4ff0d5e4840e2fa8eef0889620e8c33d4218c
-  GTMSessionFetcher: b3503b20a988c4e20cc189aa798fd18220133f52
   IQKeyboardManagerSwift: 0f0ae8935360b4003e6ea1ac7c19898f01e2f7c7
-  leveldb-library: 55d93ee664b4007aac644a782d11da33fba316f7
-  nanopb: 1bf24dd71191072e120b83dd02d08f3da0d65e53
-  PromisesObjC: 8c196f5a328c2cba3e74624585467a557dcb482f
+  PhoneNumberKit: 4ce83273551c4d2ae10b7361162f4283dd02835f
+  Presentr: 7078d7eb5d1661ebeaae60c9e42a1e534de1b993
+  RangeSeekSlider: 650b11fa1edcb92e1e0ede797669d98622570fb5
   SDWebImage: 21b19f56b4226cdfe3aefe4e6848dc43ed129a86
   SVProgressHUD: 1428aafac632c1f86f62aa4243ec12008d7a51d6
   SwifterSwift: a9e8e144832638c2850b43da5feaf9598c6ad65b
@@ -224,6 +114,6 @@ SPEC CHECKSUMS:
   SwiftyOnboard: de60e90c2af23dd61b01ec0c6a8d0be3370f857b
   "UINavigationBar+Addition": 433c16a992cfb73c3141b1f7fcaa93169c15cfa0
 
-PODFILE CHECKSUM: 65065b488bd83a9a1a6d2b9aea7889f44aa3aa48
+PODFILE CHECKSUM: e34e79a8a686df99b392efd8fb0b4120d28a622d
 
 COCOAPODS: 1.9.3

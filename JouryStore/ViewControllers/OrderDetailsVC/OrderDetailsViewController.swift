@@ -16,6 +16,8 @@ class OrderDetailsViewController: UIViewController {
     @IBOutlet weak var lblDate: UILabel!
     @IBOutlet weak var lblTotal: UILabel!
     
+    var orderObj: TOrder?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupView()
@@ -28,12 +30,24 @@ class OrderDetailsViewController: UIViewController {
 extension OrderDetailsViewController{
     func setupView(){
         orderDetailsTableView.registerNib(NibName: "CartTableViewCell")
+        orderDetailsTableView.rowHeightGlobal = 100
+
     }
     func setupData(){
-        
+        lblOrderNo.text = "#\(orderObj?.id ?? 0)"
+        lblDate.text = orderObj?.dtDate
+        lblTotal.text = "\(orderObj?.iTotal ?? "0") ₪"
+        if orderObj?.sStatus == "0"{
+            lblOrderStatus.text = "In Progress".localize_
+        }else if orderObj?.sStatus == "1"{
+            lblOrderStatus.text = "Delivered".localize_
+        }
     }
     func fetchData(){
-        
+        self.orderDetailsTableView.objects = orderObj?.details?.map({ (item) -> GeneralTableViewData in
+            return GeneralTableViewData.init(reuseIdentifier:"CartTableViewCell", object:item, rowHeight: nil);
+        })as? [GeneralTableViewData] ?? []
+        self.orderDetailsTableView.reloadData();
     }
     func localized(){
         

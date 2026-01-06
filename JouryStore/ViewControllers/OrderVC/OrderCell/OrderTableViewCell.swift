@@ -16,17 +16,30 @@ class OrderTableViewCell: GeneralTableViewCell {
     @IBOutlet weak var lblNoOfItems: UILabel!
     @IBOutlet weak var lblStatus: UILabel!
     
+    var orderObj: TOrder?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
     }
-
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
+    override func configerCell() {
+        if let obj = self.object.object as? TOrder{
+            orderObj = obj
+            lblOrderNo.text = "#\(obj.id ?? 0)"
+            lblDate.text = obj.dtDate
+            lblPrice.text = "\(obj.iTotal ?? "0") ₪"
+            //get count of product from cart
+            lblNoOfItems.text = "\(obj.details?.count ?? 0)"
+            if obj.sStatus == "0"{
+                lblStatus.text = "In Progress".localize_
+            }else if obj.sStatus == "1"{
+                lblStatus.text = "Delivered".localize_
+            }
+            
+        }
     }
     override func didselect(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath, forObject object: GeneralTableViewData) {
-        InitiateInstanceWithPush(vcClass: OrderDetailsViewController())
+        let vc = InitiateInstanceWithPush(vcClass: OrderDetailsViewController())
+        vc?.orderObj = orderObj
     }
 }

@@ -23,9 +23,11 @@
                             <stackView opaque="NO" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="mOF-0z-vvg">
                                 <rect key="frame" x="0.0" y="0.0" width="162" height="204"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="img_test_flower" id="3f3-Cf-Cml">
-                                        <rect key="frame" x="0.0" y="0.0" width="162" height="140"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="img_test_product" translatesAutoresizingMaskIntoConstraints="NO" id="YQk-Yh-8aV">
+                                        <rect key="frame" x="0.0" y="0.0" width="162" height="160"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="160" id="7T4-dR-9rn"/>
+                                        </constraints>
                                         <userDefinedRuntimeAttributes>
                                             <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
                                                 <real key="value" value="10"/>
@@ -33,10 +35,10 @@
                                         </userDefinedRuntimeAttributes>
                                     </imageView>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="NVR-aZ-htc">
-                                        <rect key="frame" x="0.0" y="140" width="162" height="64"/>
+                                        <rect key="frame" x="0.0" y="160" width="162" height="44"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Flower  " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9O4-8x-YgX">
-                                                <rect key="frame" x="8" y="8" width="146" height="18"/>
+                                                <rect key="frame" x="8" y="8" width="146" height="0.0"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
@@ -45,19 +47,19 @@
                                                 </userDefinedRuntimeAttributes>
                                             </label>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="hpb-j6-Zrl">
-                                                <rect key="frame" x="8" y="26" width="146" height="30"/>
+                                                <rect key="frame" x="8" y="8" width="146" height="28"/>
                                                 <subviews>
                                                     <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aYE-lU-mVE">
                                                         <rect key="frame" x="0.0" y="0.0" width="146" height="18"/>
                                                         <subviews>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="$ 8" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vcn-zh-4Jb">
-                                                                <rect key="frame" x="0.0" y="0.0" width="116" height="18"/>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="$ 8" textAlignment="natural" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vcn-zh-4Jb">
+                                                                <rect key="frame" x="0.0" y="0.0" width="96" height="18"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
                                                             </label>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="$ 12" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cmg-oe-Emf">
-                                                                <rect key="frame" x="116" y="0.0" width="30" height="18"/>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="$ 12" textAlignment="center" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cmg-oe-Emf">
+                                                                <rect key="frame" x="96" y="0.0" width="50" height="18"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
@@ -65,7 +67,7 @@
                                                         </subviews>
                                                     </stackView>
                                                     <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="pY7-Ag-u7G">
-                                                        <rect key="frame" x="0.0" y="28" width="146" height="2"/>
+                                                        <rect key="frame" x="0.0" y="28" width="146" height="0.0"/>
                                                         <color key="tintColor" name="#888A37"/>
                                                     </progressView>
                                                 </subviews>
@@ -102,26 +104,22 @@
                         </userDefinedRuntimeAttributes>
                     </view>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="g7N-tl-DVM">
-                        <rect key="frame" x="124" y="174.5" width="30" height="1"/>
+                        <rect key="frame" x="104" y="176.5" width="50" height="1"/>
                         <color key="backgroundColor" name="#888A37"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="1" id="KIr-MX-FO9"/>
-                            <constraint firstAttribute="width" constant="30" id="Pfn-SH-r3C"/>
+                            <constraint firstAttribute="width" constant="50" id="Pfn-SH-r3C"/>
                         </constraints>
                     </view>
                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="rG6-Pz-S9U">
-                        <rect key="frame" x="127" y="10" width="25" height="59"/>
+                        <rect key="frame" x="127" y="10" width="25" height="25"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FcZ-3Z-XYn">
                                 <rect key="frame" x="0.0" y="0.0" width="25" height="25"/>
-                                <state key="normal" image="ic_favorite"/>
+                                <state key="normal" image="ic_unfavorite"/>
                                 <connections>
                                     <action selector="brnFavorite:" destination="gTV-IL-0wX" eventType="touchUpInside" id="onD-Tc-SJH"/>
                                 </connections>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ChB-IH-ML5">
-                                <rect key="frame" x="0.0" y="35" width="25" height="24"/>
-                                <state key="normal" image="ic_cart"/>
                             </button>
                         </subviews>
                     </stackView>
@@ -141,7 +139,8 @@
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
             <size key="customSize" width="162" height="204"/>
             <connections>
-                <outlet property="imgOffer" destination="3f3-Cf-Cml" id="3q0-Ft-qQx"/>
+                <outlet property="btnFavortie" destination="FcZ-3Z-XYn" id="A4v-Df-It9"/>
+                <outlet property="imgOffer" destination="YQk-Yh-8aV" id="wsJ-bQ-FHU"/>
                 <outlet property="lblOfferName" destination="9O4-8x-YgX" id="84W-94-zek"/>
                 <outlet property="lblOfferPrice" destination="vcn-zh-4Jb" id="Sk7-0K-Rtg"/>
                 <outlet property="lblOldPrice" destination="Cmg-oe-Emf" id="Qme-FL-UWw"/>
@@ -151,9 +150,8 @@
         </collectionViewCell>
     </objects>
     <resources>
-        <image name="ic_cart" width="24" height="24"/>
-        <image name="ic_favorite" width="25" height="25"/>
-        <image name="img_test_flower" width="250" height="122"/>
+        <image name="ic_unfavorite" width="25" height="25"/>
+        <image name="img_test_product" width="171" height="171"/>
         <namedColor name="#888A37">
             <color red="0.5350000262260437" green="0.54600000381469727" blue="0.17000000178813934" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

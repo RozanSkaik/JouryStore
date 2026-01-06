@@ -9,12 +9,7 @@
 import UIKit
 import SwiftPullToRefresh
 import DZNEmptyDataSet
-
-#if canImport(Alamofire)
 import Alamofire
-#elseif canImport(RestKit)
-import RestKit
-#endif
 
 enum GeneralCollectionViewType {
     case list
@@ -58,14 +53,23 @@ class GeneralCollectionView: UICollectionView {
     var isLoadMoreEnabled = false
     var showLodaerWhileReuqest = false
     var isLoadMore: Bool = false
+    var isShowPullToRefresh: Bool = true
 
+    var EmptyDataImage: UIImage? = UIImage()
+    var EmptyDataTitle: String = "No Data To Show".localize_
+    var EmptyDataTitleFont: UIFont = .systemFont(ofSize: 17)
+    var EmptyDataTitleColor: UIColor = .gray
+    
     var emptyDataSetTitle = "No Data To Show".localize_
     var emptyDataSetTitleColor = UIColor.darkGray
-    var emptyDataIsVisible = false 
+    var emptyDataIsVisible = true {
+        didSet{
+            self.reloadEmptyDataSet()
+        }
+    }
     
     var refreshFromBottom = false
 
-//    private var lastPaginition: Pagination?
     private var currentPage = 1
     private var lastDataCount: NSNumber = NSNumber(value:0)
     
@@ -73,12 +77,6 @@ class GeneralCollectionView: UICollectionView {
     @IBInspectable var dummyCellID: String = ""
     @IBInspectable var dummyObjectsCount: Int = 0
     @IBInspectable var dummyCellSize: CGSize = CGSize(width: 50, height: 50)
-    
-    #if canImport(Alamofire)
-    var lastOperation:DataRequest?
-    #elseif canImport(RestKit)
-    var lastOperation:RKObjectRequestOperation?
-    #endif
     
     
     var collectionViewDidDisplayCell: ((_ indexPath: IndexPath) -> Void)?
@@ -89,11 +87,22 @@ class GeneralCollectionView: UICollectionView {
     func didEndDisplayingCell(_ collectionViewDidEndDisplaying: @escaping ((_ indexPath: IndexPath) -> Void)) -> Void {
         self.collectionViewDidEndDisplaying = collectionViewDidEndDisplaying
     }
-//    private var responseHandler: ((_ response: BaseResponse) -> [Any]?)?
-//    func handleResponse(_ responseHandler: @escaping ((_ response: BaseResponse) -> [Any]?)) -> GeneralCollectionView {
-//        self.responseHandler = responseHandler
-//        return self
-//    }
+
+    private var titleForEmptyDataSet: NSAttributedString?
+    func handlerTitleForEmptyDataSet(_ titleForEmptyDataSet: NSAttributedString?) -> GeneralCollectionView {
+        self.titleForEmptyDataSet = titleForEmptyDataSet
+        return self
+    }
+    private var descriptionForEmptyDataSet: NSAttributedString?
+    func handlerDescriptionForEmptyDataSet(_ descriptionForEmptyDataSet: NSAttributedString?) -> GeneralCollectionView {
+        self.descriptionForEmptyDataSet = descriptionForEmptyDataSet
+        return self
+    }
+    private var imageForEmptyDataSet: UIImage?
+    func handlerImageForEmptyDataSet(_ imageForEmptyDataSet: UIImage?) -> GeneralCollectionView {
+        self.imageForEmptyDataSet = imageForEmptyDataSet
+        return self
+    }
     private var reuseIdentifier: String = ""
     func reuseIdentifier(_ reuseIdentifier: String) -> GeneralCollectionView {
         self.reuseIdentifier = reuseIdentifier
@@ -124,21 +133,6 @@ class GeneralCollectionView: UICollectionView {
         self.didChangeSelection = didChangeSelection
         return self
     }
-    private var titleForEmptyDataSet: NSAttributedString?
-    func handlerTitleForEmptyDataSet(_ titleForEmptyDataSet: NSAttributedString?) -> GeneralCollectionView {
-        self.titleForEmptyDataSet = titleForEmptyDataSet
-        return self
-    }
-    private var descriptionForEmptyDataSet: NSAttributedString?
-    func handlerDescriptionForEmptyDataSet(_ descriptionForEmptyDataSet: NSAttributedString?) -> GeneralCollectionView {
-        self.descriptionForEmptyDataSet = descriptionForEmptyDataSet
-        return self
-    }
-    private var imageForEmptyDataSet: UIImage?
-    func handlerImageForEmptyDataSet(_ imageForEmptyDataSet: UIImage?) -> GeneralCollectionView {
-        self.imageForEmptyDataSet = imageForEmptyDataSet
-        return self
-    }
     
     public func cellSize(_ size: CGSize?) {
         if size == nil {
@@ -159,21 +153,14 @@ class GeneralCollectionView: UICollectionView {
         self.request = request
         return self
     }
-    /*
-     // Only override draw() if you perform custom drawing.
-     // An empty implementation adversely affects performance during animation.
-     override func draw(_ rect: CGRect) {
-     // Drawing code
-     }
-     */
     override func awakeFromNib() {
         super.awakeFromNib()
-//        self.parentVC = self.getParentViewController()
+        self.parentVC = self.getParentViewController()
         self.delegate = self
         self.dataSource = self
-        self.emptyDataSetDelegate = self
         self.emptyDataSetSource = self
-//        self.emptyDataSetFlipWithRTL = NSNumber(value:true)
+        self.emptyDataSetDelegate = self
+        self.emptyDataSetFlipWithRTL = NSNumber(value:true)
         if self.collectionViewLayout is UICollectionViewFlowLayout{
             if #available(iOS 12.0, *) {
                 (self.collectionViewLayout as! UICollectionViewFlowLayout).estimatedItemSize = UICollectionViewFlowLayout.automaticSize
@@ -221,7 +208,6 @@ extension GeneralCollectionView {
         }else{
             self.objects.removeAll()
         }
-//        lastPaginition = nil
         currentPage = 1
         if reloadData == true {
             self.reloadData()
@@ -240,10 +226,10 @@ extension GeneralCollectionView {
                 self.selectedObjects.append(object)
             }
         }
-//        for cell in self.visibleCells as? [GeneralCollectionViewCell] ?? []{
-//            cell.isSubObjectSelected = self.checkIfObjectExist(cell.object.object ?? cell.object, arr: self.selectedObjects).0
-//            cell.configerCell()
-//        }
+        for cell in self.visibleCells as? [GeneralCollectionViewCell] ?? []{
+            cell.isSubObjectSelected = self.checkIfObjectExist(cell.object.object ?? cell.object, arr: self.selectedObjects).0
+            cell.configerCell()
+        }
         self.didChangeSelection?(self.selectedObjects)
     }
 }
@@ -332,23 +318,21 @@ extension GeneralCollectionView : UICollectionViewDataSource {
 }
 
 //MARK: - EmptyDataSet
-extension GeneralCollectionView : DZNEmptyDataSetSource,DZNEmptyDataSetDelegate {
-    func title(forEmptyDataSet scrollView: UIScrollView) -> NSAttributedString {
-        let attributes: [AnyHashable: Any] = [NSAttributedString.Key.font: UIFont.systemFontSize, NSAttributedString.Key.foregroundColor: emptyDataSetTitleColor]
-        return self.titleForEmptyDataSet ?? NSAttributedString(string: emptyDataSetTitle, attributes: attributes as? [NSAttributedString.Key : Any])
-    }
-    func description(forEmptyDataSet scrollView: UIScrollView!) -> NSAttributedString! {
-        return self.descriptionForEmptyDataSet ?? NSAttributedString(string: "")
-    }
+extension GeneralCollectionView: DZNEmptyDataSetSource, DZNEmptyDataSetDelegate {
     func image(forEmptyDataSet scrollView: UIScrollView!) -> UIImage! {
-        return self.imageForEmptyDataSet ?? UIImage()
+        return EmptyDataImage ?? UIImage()
     }
-    func emptyDataSetShouldAllowScroll(_ scrollView: UIScrollView!) -> Bool {
-        return true
+
+    func title(forEmptyDataSet scrollView: UIScrollView!) -> NSAttributedString! {
+        return NSAttributedString.init(string: EmptyDataTitle, attributes: [NSAttributedString.Key.font : EmptyDataTitleFont, NSAttributedString.Key.foregroundColor: EmptyDataTitleColor])
     }
     func emptyDataSetShouldDisplay(_ scrollView: UIScrollView!) -> Bool {
         return self.emptyDataIsVisible
     }
+    func emptyDataSetShouldAllowScroll(_ scrollView: UIScrollView!) -> Bool {
+        return true
+    }
+    
 }
 
 
@@ -385,15 +369,6 @@ extension GeneralCollectionView {
         self.reloadData()
     }
     
-    func pullToRefresh(){
-        if isPullToRefreshEnabled {
-            self.clearData()
-            self.reloadData()
-            self.spr_setIndicatorHeader {
-                self.getDataPullToRefresh()
-            }
-        }
-    }
     
     @objc func getDataPullToRefresh() {
         self.clearData()
@@ -408,7 +383,15 @@ extension GeneralCollectionView {
             }
         }
     }
-    
+    func pullToRefresh(){
+        if isShowPullToRefresh {
+            self.clearData()
+            self.reloadData()
+            self.spr_setIndicatorHeader {
+                self.getDataPullToRefresh()
+            }
+        }
+    }
     @objc func getDataLoadMore() {
         self.reloadData()
         currentPage += 1
@@ -420,14 +403,9 @@ extension GeneralCollectionView {
         self.spr_endRefreshing()
     }
     func clearData(){
+        currentPage = 1
         self.objects.removeAll()
         self.reloadData()
-    }
-    func start() {
-        self.autoresizingMask = [UIView.AutoresizingMask.flexibleHeight, UIView.AutoresizingMask.flexibleWidth]
-        self.alwaysBounceVertical = true
-        bindPullToRefresh()
-        refresh(trigerREfresh: true)
     }
     
     private func stopLoading() {
@@ -436,122 +414,7 @@ extension GeneralCollectionView {
         }
         self.emptyDataIsVisible = true
     }
-    
-    private func bindPullToRefresh() {
-        if(isPullToRefreshEnabled) {
-            self.spr_setIndicatorHeader { [weak self] in
-                if self?.refreshFromBottom == false {
-                    self?.clearData(true)
-                    self?.refresh(trigerREfresh: false)
-                }else{
-                    self?.loadMore()
-                }
-            }
-        }
-        if(isLoadMoreEnabled) {
-            self.spr_setIndicatorFooter { [weak self] in
-                if self?.refreshFromBottom == false {
-                    self?.loadMore()
-                }else{
-                    self?.clearData(true)
-                    self?.refresh(trigerREfresh: false)
-                }
-            }
-        }
-    }
-    
-//    func loadMore() {
-//        #if canImport(Alamofire)
-//        if(lastPaginition?.i_items_on_page?.intValue == lastDataCount.intValue && lastDataCount.intValue != 0) {
-//            currentPage = currentPage + 1
-//        } else if(lastPaginition != nil) {
-//            self.currentPage = (lastPaginition?.i_current_page?.intValue ?? 1)
-//        }
-//        #elseif canImport(RestKit)
-//        if(lastPaginition?.i_items_on_page == lastDataCount && lastDataCount != 0) {
-//            currentPage = currentPage + 1
-//        } else if(lastPaginition != nil) {
-//            self.currentPage = lastPaginition?.i_current_page as! Int
-//        }
-//        #endif
-//        load(page: currentPage)
-//    }
-    func refresh(trigerREfresh: Bool,refreshAfterClear:Bool = false) {
-        if(trigerREfresh && isPullToRefreshEnabled) {
-            self.clearData(refreshAfterClear)
-            self.spr_beginRefreshing()
-        }else{
-          //  load(page: 1)
-        }
-    }
-    func cancelThenRestart(){
-        if(lastOperation != nil ){
-            #if canImport(RestKit)
-            lastOperation?.setCompletionBlockWithSuccess(nil,failure: nil)
-            #endif
-            lastOperation?.cancel()
-        }
-        self.clearData(true)
-        stopLoading()
-        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() +  .milliseconds(350), execute: {
-            self.refresh(trigerREfresh: true,refreshAfterClear:true)
-        })
-    }
-//    func load(page: Int){
-//        self.emptyDataIsVisible = false
-//        if isLoadMoreEnabled {
-//            #if canImport(Alamofire)
-//            let request = RequestWrapper.sharedInstance.pagnationRequest(request: self.request!, page: page).didComplete { (op, er) in
-//                self.stopLoading()
-//            }
-//            #elseif canImport(RestKit)
-//            let request = RequestWrapper.sharedInstance.pagnationRequest(request: self.request!, page: page).didComplete { (op, mp, er) in
-//                self.stopLoading()
-//            }
-//            #endif
-//            lastOperation = request.executeWithCheckResponse(showLodaer: showLodaerWhileReuqest, showMsg: false, { (response) in
-//                self.afterResponce(response)
-//                self.didFinishRequest?()
-//            })
-//        }else{
-//            #if canImport(Alamofire)
-//            let request = RequestWrapper.sharedInstance.makeRequest(request: self.request!).didComplete { (op, er) in
-//                self.stopLoading()
-//            }
-//            #elseif canImport(RestKit)
-//            let request = RequestWrapper.sharedInstance.makeRequest(request: self.request!).didComplete { (op, mp, er) in
-//                self.stopLoading()
-//            }
-//            #endif
-//            lastOperation = request.executeWithCheckResponse(showLodaer: showLodaerWhileReuqest, showMsg: false, { (response) in
-//                self.afterResponce(response)
-//                self.didFinishRequest?()
-//            })
-//        }
-//    }
-//    func afterResponce(_ response:BaseResponse){
-//        self.lastPaginition = response.pagination
-//        guard let data = self.responseHandler?(response) else {
-//            return
-//        }
-//        self.lastDataCount = NSNumber(value: data.count)
-//        for item in data {
-//            if self.checkIfObjectExist(item).0 == false {
-//                if self.refreshFromBottom == false {
-//                    self.objects.append(self.willAddObject?(item) ?? GeneralCollectionViewData(reuseIdentifier: self.reuseIdentifier, object: item))
-//                }else{
-//                    self.objects.insert(self.willAddObject?(item) ?? GeneralCollectionViewData(reuseIdentifier: self.reuseIdentifier, object: item), at: 0)
-//                }
-//            }
-//        }
-//        self.reloadData()
-//        if self.refreshFromBottom == true && self.currentPage == 1 {
-//            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-//                self.scrollToItem(at: IndexPath(item: self.objects.count-1, section: 0), at: UICollectionView.ScrollPosition.bottom, animated: true)
-//            }
-//        }
-//        self.didResponseHandler?()
-//    }
+   
     func checkIfObjectExist(_ object:Any,arr:[Any]? = nil,removeIfFound:Bool = false) -> (Bool,Any?,Int) {
         let key = self.primaryKeyOfSelection ?? "pk_i_id"
         var found : Any?

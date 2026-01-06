@@ -26,3 +26,14 @@ extension Data {
         return Data.mimeTypeSignatures[c] ?? "application/octet-stream"
     }
 }
+extension NSDate{
+    static let appTimeZone = TimeZone(abbreviation:"GMT") 
+    func dateString(customFormat:String) -> String{
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = customFormat
+        dateFormatter.locale = NSLocale.system
+        dateFormatter.calendar = NSCalendar(calendarIdentifier: NSCalendar.Identifier.gregorian)! as Calendar
+        dateFormatter.timeZone = NSDate.appTimeZone
+        return dateFormatter.string(from: self as Date)
+    }
+}

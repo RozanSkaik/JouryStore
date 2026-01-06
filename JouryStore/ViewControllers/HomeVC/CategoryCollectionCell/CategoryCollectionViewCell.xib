@@ -25,29 +25,48 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </imageView>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kJc-ZB-o0K">
+                        <rect key="frame" x="0.0" y="0.0" width="268" height="163"/>
+                        <color key="backgroundColor" white="1" alpha="0.5" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </view>
                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="r49-ii-cmW">
-                        <rect key="frame" x="12" y="86.5" width="241" height="67.5"/>
+                        <rect key="frame" x="12" y="85.5" width="241" height="68.5"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="FLOWER" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GDi-DT-A9d">
                                 <rect key="frame" x="0.0" y="0.0" width="241" height="24"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
-                                <color key="textColor" red="0.1960784314" green="0.18039215689999999" blue="0.18039215689999999" alpha="1" colorSpace="calibratedRGB"/>
+                                <color key="textColor" name="#512C62"/>
                                 <nil key="highlightedColor"/>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="string" keyPath="localized" value="CategoriesViewController.lblCategoryName.text"/>
                                 </userDefinedRuntimeAttributes>
                             </label>
                             <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="weI-Wv-687">
-                                <rect key="frame" x="0.0" y="34" width="241" height="33.5"/>
+                                <rect key="frame" x="0.0" y="34" width="241" height="34.5"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nam facilisis risus leo, vitae tempus nisl." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bFe-CT-4Ia">
-                                        <rect key="frame" x="0.0" y="0.0" width="113" height="33.5"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="241" height="34.5"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                        <color key="textColor" red="0.1960784314" green="0.18039215689999999" blue="0.18039215689999999" alpha="1" colorSpace="calibratedRGB"/>
+                                        <color key="textColor" name="#512C62"/>
                                         <nil key="highlightedColor"/>
+                                        <color key="shadowColor" name="#8549A8"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="shadowColor">
+                                                <color key="value" cocoaTouchSystemColor="darkTextColor"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="size" keyPath="shadowOffset">
+                                                <size key="value" width="0.0" height="0.0"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="shadowOpacity">
+                                                <real key="value" value="0.16"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="shadowRadius">
+                                                <real key="value" value="3"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
                                     </label>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gU2-Ze-Q9R">
-                                        <rect key="frame" x="151" y="2" width="90" height="30"/>
+                                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gU2-Ze-Q9R">
+                                        <rect key="frame" x="0.0" y="2.5" width="90" height="30"/>
                                         <color key="backgroundColor" name="#512C62"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="90" id="SzP-hP-vUg"/>
@@ -74,12 +93,16 @@
             </view>
             <constraints>
                 <constraint firstItem="kiD-dl-WlU" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="0WE-jp-wm5"/>
+                <constraint firstAttribute="trailing" secondItem="kJc-ZB-o0K" secondAttribute="trailing" id="8rG-pg-fgh"/>
                 <constraint firstItem="kiD-dl-WlU" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="PLB-yQ-AcF"/>
                 <constraint firstItem="kiD-dl-WlU" firstAttribute="bottom" secondItem="r49-ii-cmW" secondAttribute="bottom" constant="9" id="YD1-4I-W1v"/>
                 <constraint firstAttribute="bottom" secondItem="kiD-dl-WlU" secondAttribute="bottom" id="bU7-qN-Nyf"/>
                 <constraint firstAttribute="trailing" secondItem="kiD-dl-WlU" secondAttribute="trailing" id="cGO-X6-Svh"/>
                 <constraint firstItem="r49-ii-cmW" firstAttribute="leading" secondItem="kiD-dl-WlU" secondAttribute="leading" constant="12" id="ev2-Ap-IIh"/>
                 <constraint firstItem="kiD-dl-WlU" firstAttribute="trailing" secondItem="r49-ii-cmW" secondAttribute="trailing" constant="15" id="ing-93-Y3J"/>
+                <constraint firstItem="kJc-ZB-o0K" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="jaS-b6-ieJ"/>
+                <constraint firstAttribute="bottom" secondItem="kJc-ZB-o0K" secondAttribute="bottom" id="jp6-Iv-sdx"/>
+                <constraint firstItem="kJc-ZB-o0K" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="nSM-Ie-YwC"/>
             </constraints>
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
             <size key="customSize" width="268" height="163"/>
@@ -95,6 +118,9 @@
         <image name="img_test_category" width="347" height="230"/>
         <namedColor name="#512C62">
             <color red="0.35600000619888306" green="0.15600000321865082" blue="0.38999998569488525" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="#8549A8">
+            <color red="0.5220000147819519" green="0.28600001335144043" blue="0.6589999794960022" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

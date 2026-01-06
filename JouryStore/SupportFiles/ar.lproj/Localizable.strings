@@ -6,13 +6,36 @@
   Copyright © 2021 Rozan Skaik. All rights reserved.
 */
 //MARK: COMMON
+"AddressStore" = "غزة, شارع خالد بن الوليد, متجر جوري للزهور والهدايا";
+
 "Skip" = "تخطي";
 "Search" = "بحث";
 "Choose Date" = "اختر التاريخ";
 "Choose" = "اختر";
 "Cancel" = "الغاء";
+"OK" = "نعم";
+"Do you need to logout?" =  "هل تريد تسجيل الخروج؟";
+"ConfirmPassword" = "الرجاء التأكد ان كلمة المرور متطابقة";
 "Number of Items" = "عدد العناصر: ";
 "Alert" = "تنبيه";
+"Success" = "نجاح";
+"Done" = "تم";
+
+"No Data To Show" = "لا يوجد بيانات لعرضها";
+"dateValidation" = "الرجاء اختيار التاريخ";
+"timeValidation" = "الرجاء اختيار الوقت";
+"Capture image"                                                                   = "إلتقاط صورة";
+"ChooseFromLibrary"                                                               = "إختر من المكتبة";
+"ChooseFromPhotoRoll"                                                             = "إختر من معرض الصور";
+"NoSources"                                                                       = "لا يوجد مصدر متاح لإختيار الصورة";
+"TakePhoto"                                                                       = "التقط صورة";
+
+"Note" = "ملاحظة";
+"TextFeildValidation"                                                             = "عذراً، حقل %@ مطلوب";
+ "MobileNumberInvalid"                                                             = "رقم المحمول غير صحيح";
+"In Progress" = "جاري التوصيل";
+"Delivered" = "تم التوصيل";
+"Please Add product to cart before" = "الرجاء اضافة منتجات الى السلة قبل الاتمام";
 
 
 //MARK: TutorialViewController
@@ -35,10 +58,11 @@
 "LoginViewController.lblNewAccount.text" = "ليس لديك حساب؟";
 "LoginViewController.btnSignUp.title" = "تسجيل جديد";
 "ForgetPasswordViewController.lblForget.text" = "استرجاع كلمة السر";
+"ForgetPasswordViewController.lblVerfication.text" = "الرجاء مراجعة الايميل بعد الارسال سيصلك كود التحقيق";
 "ForgetPasswordViewController.btnSend.text" = "ارسال";
 
 //MARK: SignUpViewController
-"SignUpViewController.lblSignUp.text" = "تسحيل جديد";
+"SignUpViewController.lblSignUp.text" = "تسجيل جديد";
 "SignUpViewController.lblName.text" = "الاسم";
 "SignUpViewController.txtName.placeholder" = "أدخل الاسم";
 "SignUpViewController.lblEmail.text" = "الايميل";
@@ -75,6 +99,7 @@
 //MARK: CartViewController
 "CartViewController.title" = "سلة المشتريات";
 "CartViewController.btnBuyNow.title" = "اتمام عملية الشراء";
+"CartViewController.alertDeleteProductFromCartMessage.message" = "هل تريد حذف المنتج من السلة؟";
 
 //MARK: CompleteThePurchaseViewController
 "CompleteThePurchaseViewController.title" = "اتمام عملية الشراء";
@@ -86,6 +111,8 @@
 "CompleteThePurchaseViewController.lblMobile.text" = "رقم الجوال";
 "CompleteThePurchaseViewController.txtMobile.placehoder" = "أدخل رقم الجوال";
 "CompleteThePurchaseViewController.lblAddress.text" = "العنوان";
+"CompleteThePurchaseViewController.lblNote.text" = "ملاحظة";
+"CompleteThePurchaseViewController.txtNote.text" = "أدخل ملاحظاتك حول الطلب";
 "CompleteThePurchaseViewController.txtAddress.placehoder" = "أدخل عنوان واضح هنا";
 "CompleteThePurchaseViewController.lblDate.text" = "التاريخ";
 "CompleteThePurchaseViewController.btnDate.title" = "حدد تاريخ الاستلام";
@@ -108,9 +135,11 @@
 
 //MARK: ProductViewController
 "ProductViewController.title" = "زهور";
+"ProductViewController.price" = "السعر:  ";
+
 
 //MARK: ProductDetailsController
-"ProductDetailsController.title" = "زهرة التوليب";
+"ProductDetailsController.title" = "تفاصيل المنتج";
 "ProductDetailsController.btnAddToCart.title" = "أضف الى السلة";
 "ProductDetailsController.lblSimiler.text" = "منتجات مشابهة";
 
@@ -150,10 +179,12 @@
 
 //MARK: ChangePasswordViewController
 "ChangePasswordViewController.title" = "تعديل كلمة المرور";
-"ChangePasswordViewController.lblPassword.text" = "كلمة المرور";
+"ChangePasswordViewController.lblPassword.text" = "كلمة المرور الجديدة";
+"ChangePasswordViewController.lblHint.text" = "الرجاء ادخال رمز التحقيق الخاص بك الذي تم ارساله على بريدك الالكتروني ومن ثم أدخل كلمة المرور الجديدة";
+"ChangePasswordViewController.lblCode.text" = "رمز التحقيق";
 "ChangePasswordViewController.lblConfirmPassword.text" = "تأكيد كلمة المرور";
 "ChangePasswordViewController.btnCancel.title" = "الغاء";
-"ChangePasswordViewController.btnSave.title" = "حفظ";
+"ChangePasswordViewController.btnSave.title" = "اعادة تعيين كلمة المرور";
 
 //MARK: SearchViewController
 "SearchViewController.title" = "البحث";
@@ -163,7 +194,7 @@
 "FilterViewController.btnClear.title" = "مسح الجميع";
 "FilterViewController.lblSort.text" = "ترتيب حسب";
 "FilterViewController.lblOffer.text" = "أفضل العروض";
-"FilterViewController.lblPriceLow.text" = "السعر (الأقل الى الأعلى)";
+"FilterViewController.lblPriceLow.text" = "السعر";
 "FilterViewController.lblPriceHigh.text" = "السعر (الأعلى الى الأقل)";
 "FilterViewController.lblCategories.text" = "التصنيفات";
 "FilterViewController.btnDone.title" = "تم";

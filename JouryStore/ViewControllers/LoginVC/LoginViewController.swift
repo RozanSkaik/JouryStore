@@ -20,15 +20,17 @@ class LoginViewController: UIViewController {
         localized()
         fetchData()
     }
-    
-    @IBAction func btnLogin(_ sender: Any) {
-        UserProfile.sharedInstance.accessToken = "edededde"
-        AppDelegate.sharedInstance.route()
-    }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.navigationController?.setNavigationBarHidden(true, animated: true)
     }
+    
+    @IBAction func btnLogin(_ sender: Any) {
+        if (validation()) {
+           loginRequest()
+        }
+    }
+    
     @IBAction func btnSignUp(_ sender: Any) {
         InitiateInstanceWithPush(vcClass: SignUpViewController())
     }
@@ -38,6 +40,7 @@ class LoginViewController: UIViewController {
 }
 extension LoginViewController{
     func setupView(){
+        
     }
     func setupData(){
         
@@ -46,15 +49,35 @@ extension LoginViewController{
         
     }
     func fetchData(){
-//        let request = LoginRequset(.login)
-//        request.email = txtEmail.text
-//        request.password = txtPassword.text
-//
-//        RequestBuilder.requestWithSuccessfullRespnose(request: request, showLoader: true, showErrorMessage: true) { (obj) in
-//            let vc = self.storyboard?.instantiateViewController(withIdentifier: "CustomTabBarController") as! CustomTabBarController
-//            AppDelegate.shared.rootNavigationViewController.setViewControllers([vc], animated: true)
-//            UserProfile.shared.accessToken = obj.user?.accessToken ?? ""
-//            UserProfile.shared.profile = obj.user
-//        }
+        
+    }
+}
+//Networking Method
+extension LoginViewController{
+   func loginRequest(){
+        let request = UserRequest(.login(email: txtEmail.text, password: txtPassword.text, remember_me: 0))
+        RequestBuilder.requestWithSuccessfullRespnose(request: request, showLoader: true, showErrorMessage: true) { (Response) in
+            UserProfile.sharedInstance.s_access_token = Response.accessToken ?? ""
+            UserProfile.sharedInstance.currentUser = Response.user
+            InitiateInstanceWithSetRoot(storyboard: UIStoryboard.main, vcClass: MainTabBarController())
+        }
+        
+    }
+}
+//Helper Method
+extension LoginViewController {
+    
+    func validation() -> Bool{
+        if (txtEmail.text?.isEmptyOrWhiteSpace() ?? true) {
+            showAlertError(message: "TextFeildValidation".localized(with: txtEmail.placeholder ?? ""))
+            return false
+        } else if (txtPassword.text?.isEmptyOrWhiteSpace() ?? true) {
+            showAlertError(message: "TextFeildValidation".localized(with: txtPassword.placeholder ?? ""))
+            return false
+        }else if !(txtEmail.text?.isValidEmail() ?? false){
+            showAlertError(message: "EmailInvalid".localize_)
+            return false
+        }
+        return true
     }
 }

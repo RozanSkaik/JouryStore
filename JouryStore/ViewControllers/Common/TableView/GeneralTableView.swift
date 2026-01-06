@@ -9,12 +9,7 @@
 import UIKit
 import SwiftPullToRefresh
 import DZNEmptyDataSet
-
-#if canImport(Alamofire)
 import Alamofire
-#elseif canImport(RestKit)
-import RestKit
-#endif
 
 enum GeneralTableViewType {
     case list
@@ -43,10 +38,14 @@ class GeneralTableView: UITableView {
     
     var isPullToRefreshEnabled = false
     var isLoadMoreEnabled = false
-    var showLodaerWhileReuqest = false
+    var showLoaderWhileRequest = false
     var isLoadMore: Bool = false
-    var emptyDataSetTitle = "No Data To Show".localize_
-    var emptyDataSetTitleColor = UIColor.darkGray
+    var isShowPullToRefresh: Bool = true
+    
+    var EmptyDataImage: UIImage? = "empty_product".image_
+    var EmptyDataTitle: String = "No Data To Show".localize_
+    var EmptyDataTitleFont: UIFont = .systemFont(ofSize: 15)
+    var EmptyDataTitleColor: UIColor = .gray
     var emptyDataIsVisible = false {
         didSet{
             self.reloadEmptyDataSet()
@@ -58,7 +57,6 @@ class GeneralTableView: UITableView {
     var selectionType: GeneralTableViewSelectionType = .single
     var minimumSelectionCount = 0
     
-//    private var lastPaginition: Pagination?
     private var currentPage = 1
     private var lastDataCount: NSNumber = NSNumber(value:0)
     
@@ -66,11 +64,6 @@ class GeneralTableView: UITableView {
     @IBInspectable var dummyCellID: String = ""
     @IBInspectable var dummyObjectsCount: Int = 0
     
-    #if canImport(Alamofire)
-    var lastOperation:DataRequest?
-    #elseif canImport(RestKit)
-    var lastOperation:RKObjectRequestOperation?
-    #endif
     
     private var responseHandler: ((_ response: Response) -> [Any]?)?
     func handleResponse(_ responseHandler: @escaping ((_ response: Response) -> [Any]?)) -> GeneralTableView {
@@ -149,13 +142,6 @@ class GeneralTableView: UITableView {
         return self
     }
     
-    /*
-     // Only override draw() if you perform custom drawing.
-     // An empty implementation adversely affects performance during animation.
-     override func draw(_ rect: CGRect) {
-     // Drawing code
-     }
-     */
     override func awakeFromNib() {
         super.awakeFromNib()
         self.parentVC = self.getParentViewController()
@@ -163,6 +149,10 @@ class GeneralTableView: UITableView {
         self.dataSource = self
         self.emptyDataSetDelegate = self
         self.emptyDataSetSource = self
+    }
+    func RefreshTableView(){
+        self.pullToRefresh()
+        self.loadMore()
     }
     
     override func didMoveToWindow() {
@@ -205,7 +195,6 @@ extension GeneralTableView {
         }else{
             self.objects.removeAll()
         }
-//        lastPaginition = nil
         currentPage = 1
         if reloadData == true {
             self.reloadData()
@@ -303,22 +292,13 @@ extension GeneralTableView : UITableViewDataSource {
 }
 
 //MARK: - EmptyDataSet
-extension GeneralTableView : DZNEmptyDataSetSource,DZNEmptyDataSetDelegate {
-    func title(forEmptyDataSet scrollView: UIScrollView) -> NSAttributedString {
-        let attributes: [AnyHashable: Any] = [NSAttributedString.Key.font: UIFont.init(name: "AppFontName.regular", size: CGFloat(18.0))!, NSAttributedString.Key.foregroundColor: emptyDataSetTitleColor]
-        return self.titleForEmptyDataSet ?? NSAttributedString(string: emptyDataSetTitle, attributes: attributes as? [NSAttributedString.Key : Any])
-    }
-    func description(forEmptyDataSet scrollView: UIScrollView!) -> NSAttributedString! {
-        return self.descriptionForEmptyDataSet ?? NSAttributedString(string: "")
-    }
+extension GeneralTableView: DZNEmptyDataSetSource, DZNEmptyDataSetDelegate {
     func image(forEmptyDataSet scrollView: UIScrollView!) -> UIImage! {
-        return self.imageForEmptyDataSet ?? UIImage()
+        return EmptyDataImage ?? UIImage()
     }
-    func emptyDataSetShouldAllowScroll(_ scrollView: UIScrollView!) -> Bool {
-        return true
-    }
-    func emptyDataSetShouldDisplay(_ scrollView: UIScrollView!) -> Bool {
-        return self.emptyDataIsVisible
+    
+    func title(forEmptyDataSet scrollView: UIScrollView!) -> NSAttributedString! {
+        return NSAttributedString.init(string: EmptyDataTitle, attributes: [NSAttributedString.Key.font : EmptyDataTitleFont, NSAttributedString.Key.foregroundColor: EmptyDataTitleColor])
     }
 }
 
@@ -336,7 +316,7 @@ extension GeneralTableView {
      
      func buildRequest() -> GeneralTableView  {
          
-         RequestBuilder.request(request: self.request ?? BaseRequest(), showLoader: showLodaerWhileReuqest, success: { (obj) in
+         RequestBuilder.request(request: self.request ?? BaseRequest(), showLoader: showLoaderWhileRequest, success: { (obj) in
              self.emptyDataIsVisible = true
              self.stopLoader()
              self.buildData(objs: self.parsingObject!!(obj))
@@ -349,13 +329,13 @@ extension GeneralTableView {
     
      func buildData(objs: [Any]?) {
          for item in objs ?? [] {
-            self.objects.append(GeneralTableViewData.init(reuseIdentifier: self.reuseIdentifier, object: item, rowHeight: nil))
+            self.objects.append(GeneralTableViewData.init(reuseIdentifier: self.reuseIdentifier, object: item, rowHeight: self.rowHeightGlobal))
          }
          self.reloadData()
      }
      
      func pullToRefresh(){
-         if showLodaerWhileReuqest {
+         if isShowPullToRefresh {
              self.clearData()
              self.reloadData()
              self.spr_setIndicatorHeader {
@@ -393,12 +373,6 @@ extension GeneralTableView {
          self.reloadData()
      }
      
-    func start() {
-        self.autoresizingMask = [UIView.AutoresizingMask.flexibleHeight, UIView.AutoresizingMask.flexibleWidth]
-        self.alwaysBounceVertical = true
-        bindPullToRefresh()
-        refresh(trigerREfresh: true)
-    }
     
     private func stopLoading() {
         if(isPullToRefreshEnabled) {
@@ -408,103 +382,7 @@ extension GeneralTableView {
         self.emptyDataIsVisible = true
     }
     
-    private func bindPullToRefresh() {
-        if(isPullToRefreshEnabled) {
-            self.spr_setIndicatorHeader { [weak self] in
-                self?.clearData(true)
-                self?.refresh(trigerREfresh: false)
-            }
-        }
-        if(isLoadMoreEnabled) {
-            self.spr_setIndicatorFooter { [weak self] in
-                self?.loadMore()
-            }
-        }
-    }
     
-//    func loadMore() {
-//        #if canImport(Alamofire)
-//        if(lastPaginition?.i_items_on_page?.intValue == lastDataCount.intValue && lastDataCount.intValue != 0) {
-//            currentPage = currentPage + 1
-//        } else if(lastPaginition != nil) {
-//            self.currentPage = (lastPaginition?.i_current_page?.intValue ?? 1)
-//        }
-//        #elseif canImport(RestKit)
-//        if(lastPaginition?.i_items_on_page == lastDataCount && lastDataCount != 0) {
-//            currentPage = currentPage + 1
-//        } else if(lastPaginition != nil) {
-//            self.currentPage = lastPaginition?.i_current_page as! Int
-//        }
-//        #endif
-//        load(page: currentPage)
-//    }
-    func refresh(trigerREfresh: Bool,refreshAfterClear:Bool = false) {
-        if(trigerREfresh && isPullToRefreshEnabled) {
-            self.clearData(refreshAfterClear)
-            self.spr_beginRefreshing()
-        }else{
-            load(page: 1)
-        }
-    }
-    func cancelThenRestart(){
-        if(lastOperation != nil ){
-            #if canImport(RestKit)
-            lastOperation?.setCompletionBlockWithSuccess(nil,failure: nil)
-            #endif
-            lastOperation?.cancel()
-        }
-        self.clearData(true)
-        stopLoading()
-        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() +  .milliseconds(350), execute: {
-            self.refresh(trigerREfresh: true,refreshAfterClear:true)
-        })
-    }
-    func load(page: Int){
-//        self.emptyDataIsVisible = false
-//        if isLoadMoreEnabled {
-//            #if canImport(Alamofire)
-//            let request = RequestWrapper.sharedInstance.pagnationRequest(request: self.request!, page: page).didComplete { (op, er) in
-//                self.stopLoading()
-//            }
-//            #elseif canImport(RestKit)
-//            let request = RequestWrapper.sharedInstance.pagnationRequest(request: self.request!, page: page).didComplete { (op, mp, er) in
-//                self.stopLoading()
-//            }
-//            #endif
-//            lastOperation = request.executeWithCheckResponse(showLodaer: showLodaerWhileReuqest, showMsg: false, { (response) in
-//                self.afterResponce(response)
-//                self.didFinishRequest?()
-//            })
-//        }else{
-//            #if canImport(Alamofire)
-//            let request = RequestWrapper.sharedInstance.makeRequest(request: self.request!).didComplete { (op, er) in
-//                self.stopLoading()
-//            }
-//            #elseif canImport(RestKit)
-//            let request = RequestWrapper.sharedInstance.makeRequest(request: self.request!).didComplete { (op, mp, er) in
-//                self.stopLoading()
-//            }
-//            #endif
-//            lastOperation = request.executeWithCheckResponse(showLodaer: showLodaerWhileReuqest, showMsg: false, { (response) in
-//                self.afterResponce(response)
-//                self.didFinishRequest?()
-//            })
-//        }
-    }
-//    func afterResponce(_ response:BaseResponse){
-//        self.lastPaginition = response.pagination
-//        guard let data = self.responseHandler?(response) else {
-//            return
-//        }
-//        self.lastDataCount = NSNumber(value: data.count)
-//        for item in data {
-//            if self.checkIfObjectExist(item).0 == false {
-//                self.objects.append(self.willAddObject?(item) ?? GeneralTableViewData(reuseIdentifier: self.reuseIdentifier , object: item, rowHeight: self.rowHeightGlobal))
-//            }
-//        }
-//        self.reloadData()
-//        self.didResponseHandler?()
-//    }
     func checkIfObjectExist(_ object:Any,arr:[Any]? = nil,removeIfFound:Bool = false) -> (Bool,Any?,Int) {
         let key = self.primaryKeyOfSelection ?? "pk_i_id"
         var found : Any?
