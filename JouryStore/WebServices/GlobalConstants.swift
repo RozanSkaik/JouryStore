@@ -11,7 +11,7 @@ public let KDefaultImageName = "DefaultImage"
 
 struct GlobalConstants {
     static let DataBaseName: String = "AppCoreData"
-    static let APIUrl: String = "https://newlinetech.site/jourystore/public/api/jourystore"
+    static let APIUrl: String = "BASE_URL"
     
     static let API_Base_Controller: String = APIUrl
     //User Controller
